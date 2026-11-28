@@ -14,7 +14,7 @@ def T(en, es, it):
 
 SITE_URL = "https://aleex-cs.github.io/"
 EMAIL = "alex.cugnod@proton.me"
-LINKEDIN = "https://www.linkedin.com/in/alex-cugnod-6b0b48315/"
+LINKEDIN = "https://www.linkedin.com/in/alex-cugnod/"
 GITHUB = "https://github.com/aleex-cs"
 TFG_URL = "https://uvadoc.uva.es/handle/10324/77805"
 CV_PDF = {"en": "Alex_Cugnod_CV_EN.pdf", "es": "Alex_Cugnod_CV_ES.pdf", "it": "Alex_Cugnod_CV_IT.pdf"}
