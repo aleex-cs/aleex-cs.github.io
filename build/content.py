@@ -48,8 +48,8 @@ UI = {
     ),
     "hero_lead": T(
         "I work at Renault Group, where I build complete data products: from data engineering and models to the application teams use every day. Outside work I keep building: quantitative research, apps in production and the infrastructure that runs them.",
-        "Trabajo en Renault Group, donde construyo productos de datos completos: desde la ingeniería de datos y los modelos hasta la aplicación que los equipos usan cada día. Fuera del trabajo sigo construyendo: investigación cuantitativa, apps en producción y la infraestructura que las sostiene.",
-        "Lavoro in Renault Group, dove costruisco prodotti di dati completi: dall'ingegneria dei dati e dai modelli fino all'applicazione che i team usano ogni giorno. Fuori dal lavoro continuo a costruire: ricerca quantitativa, app in produzione e l'infrastruttura che le fa girare.",
+        "Trabajo en Renault Group, donde construyo productos de datos completos: desde la ingeniería de datos y los modelos hasta la aplicación que los equipos usan cada día. En mi tiempo libre sigo creando: investigación cuantitativa, apps en producción y la infraestructura que las sostiene.",
+        "Lavoro in Renault Group, dove costruisco prodotti di dati completi: dall'ingegneria dei dati e dai modelli fino all'applicazione che i team usano ogni giorno. Nel tempo libero continuo a sviluppare progetti: ricerca quantitativa, app in produzione e l'infrastruttura che le fa girare.",
     ),
     "hero_place": T("Valladolid, Spain", "Valladolid, España", "Valladolid, Spagna"),
     "cv": T("Download CV", "Descargar CV", "Scarica il CV"),
@@ -96,7 +96,7 @@ UI = {
     "live": T("Visit", "Visitar", "Visita"),
     "code": T("Code", "Código", "Codice"),
     "private": T("Private code", "Código privado", "Codice privato"),
-    "enlarge": T("Open full-size screenshot", "Abrir la captura a tamaño completo", "Apri lo screenshot a grandezza piena"),
+    "enlarge": T("Open full-size screenshot", "Abrir la captura a tamaño completo", "Apri lo screenshot a dimensione intera"),
     "how_title": T("How I work", "Cómo trabajo", "Come lavoro"),
     "background_title": T("Background", "Formación", "Formazione"),
     "education": T("Education", "Estudios", "Studi"),
@@ -124,7 +124,7 @@ TECHNIQUES = {
     "nlp": T("NLP and LLMs", "NLP y LLM", "NLP e LLM"),
     "opt": T("Optimisation", "Optimización", "Ottimizzazione"),
     "web": T("Full-stack apps", "Aplicaciones full-stack", "Applicazioni full-stack"),
-    "infra": T("Linux, Docker and ops", "Linux, Docker y operación", "Linux, Docker e operations"),
+    "infra": T("Linux, Docker and ops", "Linux, Docker y sistemas", "Linux, Docker e operations"),
     "viz": T("Visualisation and 3D", "Visualización y 3D", "Visualizzazione e 3D"),
 }
 
@@ -138,7 +138,7 @@ NUMBERS = [
         "label": T(
             "person-day records in the people management app, with hundreds of variables brought together from many different sources",
             "registros persona-día en la aplicación de gestión de personas, con cientos de variables integradas desde muchas fuentes distintas",
-            "record persona-giorno nell'app di gestione delle persone, con centinaia di variabili integrate da molte fonti diverse",
+            "record persona-giorno nell'app di gestione del personale, con centinaia di variabili integrate da molte fonti diverse",
         ),
         "source": "Renault",
     },
@@ -146,9 +146,9 @@ NUMBERS = [
         "chart": "waffle", "wide": True, "n": 96, "hit": 89,
         "value": T("93%", "93 %", "93%"),
         "label": T(
-            "of the questions where the AI assistant picks the right analysis, on a fixed bench of 96 questions",
-            "de las preguntas en las que el asistente de IA elige el análisis adecuado, en un banco fijo de 96 preguntas",
-            "delle domande in cui l'assistente IA sceglie l'analisi giusta, su un banco fisso di 96 domande",
+            "of the questions where the AI assistant picks the right analysis, on a fixed set of 96 test questions",
+            "de las preguntas en las que el asistente de IA elige el análisis adecuado, en una batería cerrada de 96 preguntas de prueba",
+            "delle domande in cui l'assistente IA sceglie l'analisi giusta, su una batteria fissa di 96 domande di prova",
         ),
         "source": "Renault",
     },
@@ -188,7 +188,7 @@ NUMBERS = [
         "label": T(
             "worst drawdown in testing, down from −33%, with a trend-based allocation across asset classes that now runs in production",
             "de peor caída en las pruebas, frente al −33 % de partida, con una asignación por tendencia entre clases de activo que ya está en producción",
-            "di drawdown peggiore nei test, rispetto al −33% di partenza, con un'allocazione di trend tra classi di attivo ora in produzione",
+            "di drawdown peggiore nei test, rispetto al −33% di partenza, con un'allocazione basata sul trend tra classi di attivo ora in produzione",
         ),
         "source": "Atalaya",
     },
@@ -211,7 +211,7 @@ WORK = [
         ),
         "lead": {
             "id": "r-people",
-            "title": T("People management app", "Aplicación de gestión de personas", "App di gestione delle persone"),
+            "title": T("People management app", "Aplicación de gestión de personas", "App di gestione del personale"),
             "kicker": T("Data engineering, analytics, forecasting and AI", "Ingeniería de datos, análisis, predicción e IA", "Ingegneria dei dati, analisi, previsione e IA"),
             "hover": T(
                 "The app unit heads, line managers and HR use to manage workforce data at the three plants. I designed and built all of it.",
@@ -240,9 +240,9 @@ WORK = [
                     "<strong>Previsione</strong> con Elastic Net, gradient boosting e SARIMAX con validazione walk-forward, spiegata con SHAP: quante persone assumere o spostare per coprire ogni giorno.",
                 ),
                 T(
-                    "<strong>A natural-language assistant</strong>: a local LLM plans and writes on top of real calculations, a verifier checks every figure, and each version runs against a 96-question test bench.",
-                    "<strong>Un asistente en lenguaje natural</strong>: un LLM local planifica y redacta sobre cálculos reales, un verificador comprueba cada cifra y cada versión pasa por un banco de 96 preguntas.",
-                    "<strong>Un assistente in linguaggio naturale</strong>: un LLM locale pianifica e scrive sulla base di calcoli reali, un verificatore controlla ogni numero e ogni versione passa da un banco di 96 domande.",
+                    "<strong>A natural-language assistant</strong>: a local LLM plans and writes on top of real calculations, a verifier checks every figure, and each version is tested against a fixed set of 96 questions.",
+                    "<strong>Un asistente en lenguaje natural</strong>: un LLM local planifica y redacta sobre cálculos reales, un verificador comprueba cada cifra y cada versión se prueba con una batería de 96 preguntas.",
+                    "<strong>Un assistente in linguaggio naturale</strong>: un LLM locale pianifica e scrive sulla base di calcoli reali, un verificatore controlla ogni numero e ogni versione viene testata su una batteria di 96 domande.",
                 ),
             ],
             "modules": [
@@ -254,7 +254,7 @@ WORK = [
                 ("org", T("Organisation", "Organización", "Organizzazione"), T("move people between units, exclude, change department", "mover personas entre unidades, excluir, cambiar de departamento", "spostare persone tra unità, escludere, cambiare reparto")),
                 ("users", T("Users and permissions", "Usuarios y permisos", "Utenti e permessi"), T("roles, approvals, access by plant down to team", "roles, aprobaciones, acceso por fábrica hasta equipo", "ruoli, approvazioni, accesso dallo stabilimento al team")),
                 ("api", T("API for other apps", "API para otras apps", "API per altre app"), T("endpoints that serve other tools", "endpoints que sirven a otras herramientas", "endpoint che servono altri strumenti")),
-                ("reports", T("Reports and subscriptions", "Informes y suscripciones", "Report e abbonamenti"), T("daily report, scheduled emails", "informe diario, envíos por correo", "report giornaliero, invii via email")),
+                ("reports", T("Reports and subscriptions", "Informes y suscripciones", "Report e iscrizioni"), T("daily report, scheduled emails", "informe diario, envíos por correo", "report giornaliero, invii via email")),
                 ("trace", T("Traceability", "Trazabilidad", "Tracciabilità"), T("where every figure comes from", "de dónde sale cada cifra", "da dove viene ogni numero")),
                 ("help", T("Help and guide", "Ayuda y guía", "Aiuto e guida"), T("guided tour, help on every screen", "recorrido guiado, ayuda en cada pantalla", "tour guidato, aiuto in ogni schermata")),
                 ("support", T("Support", "Soporte", "Supporto"), T("issues reported and handled in the app", "incidencias registradas y resueltas en la app", "segnalazioni gestite nell'app")),
@@ -283,7 +283,7 @@ WORK = [
                     T(
                         "Continuous ingestion with automatic gap recovery, immutable raw data, Parquet and DuckDB.",
                         "Ingesta continua con recuperación automática de huecos, dato bruto inmutable, Parquet y DuckDB.",
-                        "Ingestione continua con recupero automatico dei buchi, dato grezzo immutabile, Parquet e DuckDB.",
+                        "Ingestione continua con recupero automatico dei dati mancanti, dato grezzo immutabile, Parquet e DuckDB.",
                     ),
                     T(
                         "Quality checks based on the physics of the circuit; expected demand modelled by regression; fouling detected with bootstrap intervals.",
@@ -362,7 +362,7 @@ WORK = [
         "intro": T(
             "I built the institute's first predictive models for common vole outbreaks, a pest that can devastate crops across the region. The goal was a warning one year ahead, enough time to act.",
             "Construí los primeros modelos predictivos del instituto para las plagas de topillo campesino, que pueden arrasar cultivos en toda la región. El objetivo era avisar con un año de antelación, tiempo suficiente para actuar.",
-            "Ho costruito i primi modelli predittivi dell'istituto per le esplosioni di arvicola campestre, che possono devastare le colture in tutta la regione. L'obiettivo era un allarme con un anno di anticipo, abbastanza per intervenire.",
+            "Ho costruito i primi modelli predittivi dell'istituto per le pullulazioni di arvicola campestre, che possono devastare le colture in tutta la regione. L'obiettivo era un allarme con un anno di anticipo, abbastanza per intervenire.",
         ),
         "lead": None,
         "projects": [
@@ -424,7 +424,7 @@ FEATURED = [
         "kicker": T("Quantitative investment research platform", "Plataforma de investigación cuantitativa de inversión", "Piattaforma di ricerca quantitativa sugli investimenti"),
         "summary": T(
             "A complete system that ingests SEC filings, prices, macro and short-selling data, turns them into comparable signals and answers three questions: whether to invest, in what and how much. Every record keeps the moment it was published, so no backtest can ever use information from the future.",
-            "Un sistema completo que ingiere filings de la SEC, precios, datos macro y de ventas en corto, los convierte en señales comparables y responde a tres preguntas: si invertir, en qué y cuánto. Cada registro guarda el momento en que se publicó, así que ningún backtest puede usar información del futuro.",
+            "Un sistema completo que recoge los documentos que las empresas presentan ante la SEC, precios, datos macro y de ventas en corto, los convierte en señales comparables y responde a tres preguntas: si invertir, en qué y cuánto. Cada registro guarda el momento en que se publicó, así que ningún backtest puede usar información del futuro.",
             "Un sistema completo che acquisisce i filing della SEC, prezzi, dati macro e di vendite allo scoperto, li trasforma in segnali confrontabili e risponde a tre domande: se investire, in cosa e quanto. Ogni record conserva il momento in cui è stato pubblicato, così nessun backtest può usare informazioni dal futuro.",
         ),
         "bullets": [
@@ -441,7 +441,7 @@ FEATURED = [
             T(
                 "In production, a trend-based allocation across asset classes cut the worst drawdown in testing from −33% to −9%.",
                 "En producción, una asignación por tendencia entre clases de activo que en las pruebas redujo la peor caída del −33 % al −9 %.",
-                "In produzione, un'allocazione di trend tra classi di attivo che nei test ha ridotto il drawdown peggiore dal −33% al −9%.",
+                "In produzione, un'allocazione basata sul trend tra classi di attivo che nei test ha ridotto il drawdown peggiore dal −33% al −9%.",
             ),
             T(
                 "FastAPI, PostgreSQL with Alembic, DuckDB and Parquet, my own job queue, React and TypeScript, nine Docker services and CI against a real database. One key query went from 49 s to 1 s.",
@@ -515,11 +515,11 @@ FEATURED = [
             T(
                 "Seven views: home, a summary with streaks and comparison with the previous period, rankings, habits (clock, weekdays, calendar, sessions), a map of genres by decade and over time, your library and your history with milestones and firsts.",
                 "Siete vistas: inicio, resumen con rachas y comparación con el periodo anterior, rankings, hábitos (reloj, días, calendario, sesiones), mapa de géneros por décadas y en el tiempo, biblioteca e historial con hitos y primeras veces.",
-                "Sette viste: home, riepilogo con serie e confronto con il periodo precedente, classifiche, abitudini (orologio, giorni, calendario, sessioni), mappa dei generi per decennio e nel tempo, libreria e cronologia con traguardi e prime volte.",
+                "Sette viste: home, riepilogo con i giorni consecutivi di ascolto e il confronto con il periodo precedente, classifiche, abitudini (orologio, giorni, calendario, sessioni), mappa dei generi per decennio e nel tempo, libreria e cronologia con traguardi e prime volte.",
             ),
             T(
                 "Filters by period and time of day across the whole app, live search, a shareable poster and 16 languages.",
-                "Filtros por periodo y momento del día en toda la app, búsqueda en vivo, póster para compartir y 16 idiomas.",
+                "Filtros por periodo y momento del día en toda la app, búsqueda instantánea, póster para compartir y 16 idiomas.",
                 "Filtri per periodo e momento della giornata in tutta l'app, ricerca in tempo reale, un poster da condividere e 16 lingue.",
             ),
             T(
@@ -548,7 +548,7 @@ FEATURED = [
         "kicker": T("Monitoring with robust statistics", "Monitorización con estadística robusta", "Monitoraggio con statistica robusta"),
         "summary": T(
             "A web panel to watch over and run the Linux server where my apps live: live metrics, phone alerts and automatic detection of unusual behaviour.",
-            "Un panel web para vigilar y administrar el servidor Linux donde viven mis apps: métricas en directo, avisos al móvil y detección automática de comportamientos fuera de lo normal.",
+            "Un panel web para vigilar y administrar el servidor Linux donde funcionan mis apps: métricas en directo, avisos al móvil y detección automática de comportamientos fuera de lo normal.",
             "Un pannello web per sorvegliare e gestire il server Linux dove girano le mie app: metriche in tempo reale, avvisi sul telefono e rilevamento automatico dei comportamenti insoliti.",
         ),
         "bullets": [
@@ -688,7 +688,7 @@ FEATURED = [
         "icon": "glyph:gamepad",
         "shot": "games",
         "size": "card",
-        "kicker": T("Recommenders borrowed from other fields", "Recomendadores sacados de otras disciplinas", "Raccomandazioni prese da altri campi"),
+        "kicker": T("Recommenders borrowed from other fields", "Recomendadores sacados de otras disciplinas", "Sistemi di raccomandazione presi da altre discipline"),
         "summary": T(
             "A video game diary on top of a local database that fills itself from seven sources (IGDB, RAWG, Steam, OpenCritic, CheapShark, Wikidata and Wikipedia): credits, series, reviews, length, prices and awards.",
             "Un diario de videojuegos sobre una base de datos local que se completa sola desde siete fuentes (IGDB, RAWG, Steam, OpenCritic, CheapShark, Wikidata y Wikipedia): créditos, sagas, crítica, duración, precios y premios.",
@@ -877,8 +877,8 @@ HOW = [
         "title": T("Built around the decision", "Pensado para quien decide", "Pensato per chi decide"),
         "text": T(
             "Before building, I find out which decision the tool has to support and talk with the people who make it. Then I make the result easy to read and easy to trust.",
-            "Antes de construir, entiendo qué decisión tiene que apoyar la herramienta y hablo con quien la toma. Después hago que el resultado sea fácil de leer y fácil de confiar.",
-            "Prima di costruire, capisco quale decisione deve supportare lo strumento e parlo con chi la prende. Poi rendo il risultato facile da leggere e facile da fidarsene.",
+            "Antes de construir, entiendo qué decisión tiene que apoyar la herramienta y hablo con quien la toma. Después hago que el resultado se entienda a la primera y que inspire confianza.",
+            "Prima di costruire, capisco quale decisione deve supportare lo strumento e parlo con chi la prende. Poi rendo il risultato facile da leggere e affidabile.",
         ),
     },
     {
@@ -886,7 +886,7 @@ HOW = [
         "title": T("Careful with sensitive data", "Cuidado con los datos sensibles", "Attenzione ai dati sensibili"),
         "text": T(
             "Fine-grained permissions, the minimum access needed, and local processing when the data calls for it.",
-            "Permisos finos, el acceso mínimo necesario y procesamiento local cuando los datos lo requieren.",
+            "Permisos detallados, el acceso mínimo necesario y procesamiento local cuando los datos lo requieren.",
             "Permessi granulari, l'accesso minimo necessario ed elaborazione locale quando i dati lo richiedono.",
         ),
     },
@@ -903,9 +903,9 @@ HOW = [
         "icon": "spark",
         "title": T("AI with quality control", "IA con control de calidad", "IA con controllo di qualità"),
         "text": T(
-            "I use LLMs and coding assistants as tools, with evaluation benches, automatic checks and clear rules.",
-            "Uso LLM y asistentes de código como herramientas, con bancos de evaluación, comprobaciones automáticas y reglas claras.",
-            "Uso LLM e assistenti di programmazione come strumenti, con banchi di valutazione, controlli automatici e regole chiare.",
+            "I use LLMs and coding assistants as tools, with evaluation suites, automatic checks and clear rules.",
+            "Uso LLM y asistentes de código como herramientas, con baterías de evaluación, comprobaciones automáticas y reglas claras.",
+            "Uso LLM e assistenti di programmazione come strumenti, con batterie di test, controlli automatici e regole chiare.",
         ),
     },
 ]
@@ -948,5 +948,5 @@ TOOLBOX = [
     (T("Data", "Datos", "Dati"), "pandas, DuckDB, Parquet, PostgreSQL, SQLite, Looker, QGIS, APIs and open data"),
     (T("NLP and LLMs", "NLP y LLM", "NLP e LLM"), "Transformers, FinBERT, spaCy, sentence-transformers, UMAP, HDBSCAN, local LLMs, Claude and Gemini APIs"),
     (T("Apps", "Aplicaciones", "Applicazioni"), "FastAPI, Fastify, React, Vite, Plotly, D3, three.js, MapLibre, PWA, Android"),
-    (T("Ops", "Operación", "Operations"), "Linux, Docker Compose, GitHub Actions, systemd, AppArmor, Tailscale, Cloudflare Tunnel"),
+    (T("Ops", "Sistemas", "Operations"), "Linux, Docker Compose, GitHub Actions, systemd, AppArmor, Tailscale, Cloudflare Tunnel"),
 ]

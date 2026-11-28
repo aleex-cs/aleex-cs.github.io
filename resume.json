@@ -36,7 +36,7 @@
         "Data engineering and analysis. I bring together very different sources (HR systems, planning, BI and forms) into close to 4 million person-day records with hundreds of variables, with validation, versioned caches and scheduled jobs.",
         "Analysis from plant to team: trends, episode length, recurrence (Bradford factor), planned versus actual staffing, daily reports and shop-floor screens.",
         "Forecasting with Elastic Net, gradient boosting and SARIMAX under walk-forward validation, explained with SHAP: how many people to hire or move to cover each day.",
-        "A natural-language assistant: a local LLM plans and writes on top of real calculations, a verifier checks every figure, and each version runs against a 96-question test bench.",
+        "A natural-language assistant: a local LLM plans and writes on top of real calculations, a verifier checks every figure, and each version is tested against a fixed set of 96 questions.",
         "Paint shop heat recovery: a digital shadow. The first stage of a digital twin.",
         "Continuous ingestion with automatic gap recovery, immutable raw data, Parquet and DuckDB.",
         "Quality checks based on the physics of the circuit; expected demand modelled by regression; fouling detected with bootstrap intervals.",
