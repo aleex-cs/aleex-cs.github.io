@@ -2,23 +2,18 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/master/schema.json",
   "basics": {
     "name": "Alex Cugnod Segovia",
-    "label": "Data Scientist & Software Engineer",
-    "image": "https://aleex-cs.github.io/og-image.png",
+    "label": "Statistician and data scientist",
     "email": "alex.cugnod@proton.me",
-    "phone": "",
     "url": "https://aleex-cs.github.io/",
-    "summary": "Statistician and Data Scientist with hands-on experience building data-driven solutions for industrial manufacturing at Renault Group. Strong background in statistical modeling, machine learning, predictive analytics and data visualization, with end-to-end experience turning fragmented business data into practical analytical applications. Experienced in Python, FastAPI, statistical modeling and time series, with a strong focus on solving open-ended problems independently.",
+    "summary": "I work at Renault Group, where I build complete data products: from data engineering and models to the application teams use every day. Outside work I keep building: quantitative research, apps in production and the infrastructure that runs them.",
     "location": {
-      "address": "",
-      "postalCode": "",
       "city": "Valladolid",
       "countryCode": "ES",
-      "region": "Castilla y Leon"
+      "region": "Castilla y León"
     },
     "profiles": [
       {
         "network": "LinkedIn",
-        "username": "alex-cugnod",
         "url": "https://www.linkedin.com/in/alex-cugnod-6b0b48315/"
       },
       {
@@ -31,266 +26,412 @@
   "work": [
     {
       "name": "Renault Group",
-      "position": "Data Scientist & Software Engineer",
-      "url": "https://www.renaultgroup.com/",
-      "startDate": "2026-01-01",
+      "position": "Data Scientist and Software Engineer",
+      "location": "Innovation department, Palencia",
+      "startDate": "2026-01",
       "endDate": "",
-      "summary": "Innovation Department, Palencia, Spain. Built full-stack analytics platforms end to end, from data ingestion to interactive dashboards and forecasting models.",
+      "summary": "I work with Renault's three plants in Spain. I take my projects from start to finish: data engineering, models, back end, interface, deployment and user support.",
       "highlights": [
-        "Built an end-to-end absenteeism analytics platform (React, FastAPI, Python) pulling from Looker (automated pipeline for large datasets), local datasets and web/JSON sources, covering 3M+ person-day records across 99 variables and growing",
-        "Built 10+ functional modules covering factory, department, workshop, UET and employee-level analysis, giving every department head and the assistant director a single place to manage absenteeism: who's absent, when, why, and where else patterns are showing up",
-        "Implemented authentication, role-based access control, employee/department management, and automated reporting",
-        "Integrated an AI assistant that answers natural-language questions about absenteeism data with tables, charts and employee-level detail",
-        "Developed experimental absenteeism forecasting models (Elastic Net, Random Forest, SARIMAX) validated with a custom walk-forward framework built to avoid temporal data leakage",
-        "Rebuilt the core processing logic of Docuzilla (Python/DuckDB), an internal tool used daily by engineers, cutting execution time to under 10% of the original runtime",
-        "Developed an experimental next-day factory gas-consumption forecasting model using historical consumption, production and weather data",
-        "Designed a PostgreSQL database for quality-management dossiers, including schema, relationships, constraints, indexes and views"
+        "People management app. The app unit heads, line managers and HR at the three plants use to manage workforce data: absenteeism, contract extensions, multi-skilling, interviews, daily planning and the organisational structure.",
+        "Data engineering and analysis. I bring together very different sources (HR systems, planning, BI and forms) into close to 4 million person-day records with hundreds of variables, with validation, versioned caches and scheduled jobs.",
+        "Analysis from plant to team: trends, episode length, recurrence (Bradford factor), planned versus actual staffing, daily reports and shop-floor screens.",
+        "Forecasting with Elastic Net, gradient boosting and SARIMAX under walk-forward validation, explained with SHAP: how many people to hire or move to cover each day.",
+        "A natural-language assistant: a local LLM plans and writes on top of real calculations, a verifier checks every figure, and each version runs against a 96-question test bench.",
+        "Paint shop heat recovery: a digital shadow. The first stage of a digital twin.",
+        "Continuous ingestion with automatic gap recovery, immutable raw data, Parquet and DuckDB.",
+        "Quality checks based on the physics of the circuit; expected demand modelled by regression; fouling detected with bootstrap intervals.",
+        "Recovery shown as a rate and in euros, split into what's reachable now and what needs investment; every figure traces back to its source.",
+        "Vehicle documentation cross-checker. An internal tool engineers use every day to cross past production with planned builds and anticipate vehicle configurations that have never been made.",
+        "Cut its runtime to under 10% of the original: Parquet instead of CSV, DuckDB for change detection, caching and profiling.",
+        "New features and better matching algorithms, with Excel reports that compare each new configuration with the most similar ones already built.",
+        "Other projects.",
+        "Quality dossiers. A PostgreSQL database with business integrity rules, a review of the BI semantic layer, and clustering of free-text failure comments with multilingual embeddings, UMAP and HDBSCAN.",
+        "Body geometry. A continuous collector for measurements and a 3D viewer behind a read-only API that only exposes allowed columns.",
+        "Plant map. An illustrated, interactive canvas map of the three plants with explorable departments and animated traffic."
       ]
     },
     {
-      "name": "ITACyL (Agricultural Technological Institute of Castilla y Leon)",
-      "position": "Data Scientist / Analyst",
-      "url": "https://www.itacyl.es/",
-      "startDate": "2025-04-01",
-      "endDate": "2025-07-31",
-      "summary": "Built the institute's first predictive modeling approach for common vole population dynamics using historical regional data.",
+      "name": "ITACyL",
+      "position": "Data Scientist",
+      "location": "Valladolid",
+      "startDate": "2025-04",
+      "endDate": "2025-07",
+      "summary": "I built the institute's first predictive models for common vole outbreaks, a pest that can devastate crops across the region. The goal was a warning one year ahead, enough time to act.",
       "highlights": [
-        "Built statistical and machine learning models in R and Python with spatial and temporal validation, reducing 145 candidate variables to 12 key predictors",
-        "Achieved R2 = 0.75 in geographical validation and over 95% accuracy in forecasting population trend direction",
-        "Identified demographic cycles ranging from approximately 2 to 7 years"
+        "Early warning for vole outbreaks.",
+        "Built the dataset. 40 monitoring zones over 39 four-month periods (2012–2024), with an abundance index from field transects and its year-on-year growth rate.",
+        "Studied the dynamics: hierarchical clustering of zones, periodograms and autocorrelation, which revealed population cycles of roughly 2 to 7 years.",
+        "Feature engineering, from 145 variables to 12. I built 145 candidates from many sources (density lags, land cover from Sentinel-2 satellite maps processed in QGIS, irrigation and tillage from the agricultural parcel register, soil maps and seasonal climate) and narrowed them down to the 12 predictors of the final model.",
+        "Compared a wide range of models in R and Python on those 12 predictors (GLM, GAM, mixed models, regularisation, random forest, gradient boosting, SVM, neural networks), with multiple imputation and spatial econometrics.",
+        "Result: R² = 0.75 under geographic validation and over 95% accuracy on the direction of the trend, one year ahead. Thesis graded 9.8/10."
       ]
     }
   ],
   "education": [
     {
-      "institution": "University of Valladolid (UVa)",
-      "url": "https://www.uva.es/",
+      "institution": "University of Valladolid",
       "area": "Statistics",
-      "studyType": "BSc",
-      "startDate": "2021-09-01",
-      "endDate": "2025-07-31",
-      "score": "Thesis grade: 9.8/10",
-      "courses": [
-        "Thesis: \"Predictive Models for Common Vole Population Fluctuations and Agricultural Crop Risk\" - early-warning modeling using time-series analysis"
-      ]
+      "studyType": "Bachelor",
+      "startDate": "2021-09",
+      "endDate": "2025-07",
+      "score": "Thesis 9.8/10",
+      "url": "https://uvadoc.uva.es/handle/10324/77805"
     }
   ],
   "certificates": [
     {
-      "name": "AWS Certified Machine Learning - Specialty (MLS-C01) Cert Prep",
-      "date": "2026-04-10",
-      "issuer": "LinkedIn Learning",
-      "url": "https://www.linkedin.com/learning/certificates/c6980b87f040dd6cce36d2004715f9fae47e43a742152da339a9abcda7a7b52f"
+      "name": "Looker",
+      "issuer": "Renault Group, internal training"
     },
     {
       "name": "Agentic AI: Building Data-First AI Agents",
-      "date": "2026-03-27",
       "issuer": "LinkedIn Learning",
       "url": "https://www.linkedin.com/learning/certificates/2b9aa83b226385c3b98be14f3d1f709c41ba341da7576b73d2c45252afe4388f"
     },
     {
       "name": "Build with AI: Autonomous Agents with LangChain and Hugging Face",
-      "date": "2026-03-27",
       "issuer": "LinkedIn Learning",
       "url": "https://www.linkedin.com/learning/certificates/08f4a6c5994d211d9ed641870e6ef263fa5ce743c299e3a916ccd00ca31f6ab2"
     },
     {
       "name": "Building a Personalized Chatbot with OpenAI and LangChain",
-      "date": "2026-03-27",
       "issuer": "LinkedIn Learning",
       "url": "https://www.linkedin.com/learning/certificates/d58803a73453eb3a21fb0d6e04cb1178cfa47a0e417007651b1c65092bd8222a"
     },
     {
       "name": "Program Evaluation for Data Science",
-      "date": "2026-03-27",
       "issuer": "LinkedIn Learning",
       "url": "https://www.linkedin.com/learning/certificates/308e4f684573e60adc641f576f9d6640e25de20a0b2cf4c1c25c62671a5c8b8b"
     },
     {
       "name": "Advanced NoSQL for Data Science",
-      "date": "2026-03-27",
       "issuer": "LinkedIn Learning",
       "url": "https://www.linkedin.com/learning/certificates/9b2c5bcb25de3952842363b87d5f2b2396f9123955e2969742671da3a38d4220"
     },
     {
-      "name": "Looker SSBD Training",
-      "date": "",
-      "issuer": "Renault Group",
-      "url": ""
+      "name": "AWS Certified Machine Learning – Specialty, exam prep",
+      "issuer": "LinkedIn Learning",
+      "url": "https://www.linkedin.com/learning/certificates/c6980b87f040dd6cce36d2004715f9fae47e43a742152da339a9abcda7a7b52f"
     }
   ],
   "skills": [
     {
-      "name": "Programming",
-      "level": "",
-      "keywords": ["Python", "R", "SQL", "JavaScript"]
+      "name": "Statistics and ML",
+      "keywords": [
+        "GLM",
+        "GAM",
+        "mixed models",
+        "quantile regression",
+        "Bayesian (PyMC)",
+        "difference-in-differences",
+        "SARIMAX",
+        "scikit-learn",
+        "XGBoost",
+        "LightGBM",
+        "SHAP",
+        "bootstrap"
+      ]
     },
     {
-      "name": "Data Science & Statistics",
-      "level": "",
-      "keywords": ["Regression", "GLM", "LASSO", "Elastic Net", "Random Forest", "Gradient Boosting", "SARIMAX", "ETS", "STL", "PCA", "Clustering", "Bayesian Methods", "Feature Engineering", "Time Series", "NLP", "PyTorch"]
+      "name": "Languages",
+      "keywords": [
+        "Python",
+        "R",
+        "SQL",
+        "TypeScript",
+        "JavaScript",
+        "Bash",
+        "PowerShell"
+      ]
     },
     {
-      "name": "Data & Visualization",
-      "level": "",
-      "keywords": ["Pandas", "NumPy", "Scikit-learn", "Plotly", "Power BI", "Looker", "Streamlit"]
+      "name": "Data",
+      "keywords": [
+        "pandas",
+        "DuckDB",
+        "Parquet",
+        "PostgreSQL",
+        "SQLite",
+        "Looker",
+        "QGIS",
+        "APIs and open data"
+      ]
     },
     {
-      "name": "Web & APIs",
-      "level": "",
-      "keywords": ["React", "FastAPI", "REST APIs", "Vite", "React Router", "HTML/CSS"]
+      "name": "NLP and LLMs",
+      "keywords": [
+        "Transformers",
+        "FinBERT",
+        "spaCy",
+        "sentence-transformers",
+        "UMAP",
+        "HDBSCAN",
+        "local LLMs",
+        "Claude and Gemini APIs"
+      ]
     },
     {
-      "name": "Databases & Tools",
-      "level": "",
-      "keywords": ["PostgreSQL", "DuckDB", "Supabase", "Git", "AWS", "Azure"]
+      "name": "Apps",
+      "keywords": [
+        "FastAPI",
+        "Fastify",
+        "React",
+        "Vite",
+        "Plotly",
+        "D3",
+        "three.js",
+        "MapLibre",
+        "PWA",
+        "Android"
+      ]
     },
     {
-      "name": "Other",
-      "level": "",
-      "keywords": ["FinBERT", "Hugging Face", "AI Agents", "RAG", "Data Pipelines", "Web Scraping"]
+      "name": "Ops",
+      "keywords": [
+        "Linux",
+        "Docker Compose",
+        "GitHub Actions",
+        "systemd",
+        "AppArmor",
+        "Tailscale",
+        "Cloudflare Tunnel"
+      ]
     }
   ],
   "languages": [
-    { "language": "Spanish", "fluency": "Native speaker" },
-    { "language": "English", "fluency": "Full professional proficiency" },
-    { "language": "Italian", "fluency": "Upper-intermediate / Advanced" }
+    {
+      "language": "Spanish",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Professional, used daily"
+    },
+    {
+      "language": "Italian",
+      "fluency": "Advanced"
+    }
   ],
   "projects": [
     {
-      "name": "SignalDesk",
-      "description": "Research tool for prioritizing insider-trading filings, combining SEC Form 4 data, market context and anomaly detection into quantitative BUY/SELL/HOLD/IGNORE signals with confidence scores, plus a public transparency track record benchmarked against the S&P 500.",
-      "highlights": [],
-      "keywords": ["Python", "FastAPI", "Finance", "Machine Learning"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://signaldesk-q9n7.onrender.com/",
-      "type": "application"
+      "name": "Atalaya",
+      "description": "A complete system that ingests SEC filings, prices, macro and short-selling data, turns them into comparable signals and answers three questions: whether to invest, in what and how much. Every record keeps the moment it was published, so no backtest can ever use information from the future.",
+      "highlights": [
+        "Layered architecture with a contract between modules: ingestion, a point-in-time store, seven signal modules (insider trades, earnings tone with FinBERT in ONNX, fundamentals, macro, filing events, reports, short interest), fusion, and portfolio and risk.",
+        "Research run to a professional standard: about 85 preregistered hypotheses, Newey-West errors, deflated Sharpe ratios, placebo tests and a final holdout used only once.",
+        "In production, a trend-based allocation across asset classes cut the worst drawdown in testing from −33% to −9%.",
+        "FastAPI, PostgreSQL with Alembic, DuckDB and Parquet, my own job queue, React and TypeScript, nine Docker services and CI against a real database. One key query went from 49 s to 1 s."
+      ],
+      "keywords": [
+        "Data engineering",
+        "Causal inference and testing",
+        "Machine learning",
+        "NLP and LLMs",
+        "Full-stack apps",
+        "Linux, Docker and ops"
+      ],
+      "startDate": "2026-08"
     },
     {
-      "name": "Earnings Call NLP Pipeline",
-      "description": "Dashboard that scores SEC 8-K Exhibit 99.1 earnings releases with FinBERT, tracks uncertainty language over time, compares issuers, and overlays next-session stock returns versus SPY.",
-      "highlights": [],
-      "keywords": ["Python", "FastAPI", "FinBERT", "NLP"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://earnings-call-nlp.onrender.com/",
-      "type": "application"
+      "name": "Afterglow",
+      "description": "You log every film or series you watch with a rating, a review, how it made you feel and who recommended it. You follow other people, read their reviews and get detailed statistics on your taste. It's live at afterglowfilm.com.",
+      "highlights": [
+        "Full title pages from TMDb: seasons and episodes, where to stream it, recommendations and release countdowns, with episode-by-episode tracking.",
+        "Statistics by year, genre, country, director or actor, your rating against the audience's, a yearly recap and personal awards.",
+        "Imports your history from any spreadsheet or from Letterboxd, IMDb, Trakt, Simkl or TV Time: it detects columns, rating scales and dates, and matches every title.",
+        "Installable PWA with offline mode and push notifications, an Android app, two languages, moderation, privacy controls and full data export."
+      ],
+      "keywords": [
+        "Full-stack apps",
+        "Data engineering",
+        "Linux, Docker and ops"
+      ],
+      "startDate": "2026-07",
+      "url": "https://afterglowfilm.com"
     },
     {
-      "name": "Music Stats",
-      "description": "Listening-habits dashboard built on Last.fm scrobble history, with sunburst charts, streamgraphs, animated bar-chart races and automatic listening-session detection.",
-      "highlights": [],
-      "keywords": ["Python", "Streamlit"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://musicstats.streamlit.app/",
-      "type": "application"
+      "name": "Needle",
+      "description": "Turns your whole Last.fm history into a full picture of how you listen: what, when and how much, and how your taste changes over the years. It works in the browser and as an Android app that needs no server.",
+      "highlights": [
+        "Seven views: home, a summary with streaks and comparison with the previous period, rankings, habits (clock, weekdays, calendar, sessions), a map of genres by decade and over time, your library and your history with milestones and firsts.",
+        "Filters by period and time of day across the whole app, live search, a shareable poster and 16 languages.",
+        "Fills in missing data by itself: track lengths, album years, artwork and artist aliases.",
+        "The Android app carries Python, pandas and the whole back end inside it; I rewrote the parts of FastAPI and pydantic it needs with the standard library so they run on the phone."
+      ],
+      "keywords": [
+        "Full-stack apps",
+        "Visualisation and 3D",
+        "Data engineering"
+      ],
+      "startDate": "2026-02"
+    },
+    {
+      "name": "Maestro",
+      "description": "A web panel to watch over and run the Linux server where my apps live: live metrics, phone alerts and automatic detection of unusual behaviour.",
+      "highlights": [
+        "Live metrics read straight from the system and Docker every two seconds: CPU, temperature, memory, disks and SMART health, network, containers, services and who is connected.",
+        "Anomaly detection with robust statistics: over 70 variables logged continuously, each compared with what's normal for that hour of the week using the median and MAD over eight weeks, with a learning period and double confirmation before any alert.",
+        "Phone alerts when a problem lasts more than two minutes (a full disk, a crashed container, an expiring certificate, temperature, unusual behaviour) and again when it's resolved.",
+        "Containers that start and stop on demand or on a schedule, a safe shutdown, and layered security: unprivileged read-only container, a custom AppArmor profile, rate-limited login."
+      ],
+      "keywords": [
+        "Linux, Docker and ops",
+        "Full-stack apps",
+        "Data engineering"
+      ],
+      "startDate": "2026-10"
+    },
+    {
+      "name": "Turn-based strategy game",
+      "description": "A turn-based economic strategy game on a real city modelled in 3D. Each turn is a quarter: you buy property and businesses, invest in the market, negotiate with other players and adapt to a city government that changes the rules.",
+      "highlights": [
+        "Economy: businesses with revenue and costs, a market with shares, bonds, crypto and options that moves between turns, debt with interest and taxes.",
+        "Politics and negotiation: elections every four years under different electoral systems, mayors whose measures change the rules, contracts between players and more than 40 events reported in a quarterly newspaper.",
+        "Under the hood: bots that play on imperfect information, a simulator that plays whole games to balance them, and a deterministic core with seeded randomness, reproducible games and versioned saves."
+      ],
+      "keywords": [
+        "Visualisation and 3D",
+        "Full-stack apps",
+        "Optimisation"
+      ],
+      "startDate": "2026-10"
+    },
+    {
+      "name": "Revelado",
+      "description": "Everything that can be learned from a film archive (mine has almost a thousand titles): directors, genres, countries and decades, trends over time, awards, biases, a world atlas, recommendations and an assistant that answers questions about the collection.",
+      "highlights": [
+        "The mood of each film with a local LLM, plus TF-IDF and clustering to group films by tone and theme.",
+        "An LLM agent with its own tools over the data, with interchangeable local and cloud providers.",
+        "It grew out of years of analysis in R (regression, ANOVA, PCA) and is now a FastAPI and Vite app."
+      ],
+      "keywords": [
+        "Machine learning",
+        "NLP and LLMs",
+        "Visualisation and 3D",
+        "Full-stack apps"
+      ],
+      "startDate": "2026-04"
+    },
+    {
+      "name": "Trip planner",
+      "description": "Plans a whole trip, what to see, where to eat and sleep, how to get around and what it costs, and writes a minute-by-minute itinerary on a 3D map.",
+      "highlights": [
+        "The itinerary is a Team Orienteering Problem with Time Windows, solved with an insertion heuristic and 2-opt: opening hours, pace, meals, budget and fixed visits.",
+        "Accounts for the forecast or usual weather, daylight and how safe each area is by day and night; shared expenses and export to Word, PDF and calendar."
+      ],
+      "keywords": [
+        "Optimisation",
+        "Full-stack apps",
+        "Visualisation and 3D",
+        "NLP and LLMs"
+      ],
+      "startDate": "2026-11"
+    },
+    {
+      "name": "Video game catalogue",
+      "description": "A video game diary on top of a local database that fills itself from seven sources (IGDB, RAWG, Steam, OpenCritic, CheapShark, Wikidata and Wikipedia): credits, series, reviews, length, prices and awards.",
+      "highlights": [
+        "Elo duels rank the library, choosing the duels that add the most information.",
+        "A Markowitz-style portfolio of picks: the expected rating comes from neighbours weighted by affinity and the risk from their spread, with an efficient frontier and a Herfindahl index of how concentrated the library is.",
+        "A genetic lab that crosses two games with Mendelian inheritance and matches the result to real games by cosine similarity."
+      ],
+      "keywords": [
+        "Machine learning",
+        "Optimisation",
+        "Data engineering"
+      ],
+      "startDate": "2026-11"
+    },
+    {
+      "name": "Famiglia",
+      "description": "A family history app: people, relationships, life events, houses, photos and documents, with a map of where everyone lived.",
+      "highlights": [
+        "Automatic findings: inconsistent relationships, migrations with distance and bearing, and names that echo from grandparents to grandchildren.",
+        "A seeded generator of test families, so it can be developed and shown without real data."
+      ],
+      "keywords": [
+        "Full-stack apps",
+        "Data engineering"
+      ],
+      "startDate": "2026-09"
+    },
+    {
+      "name": "World Cup 2026 prediction model",
+      "description": "Elo ratings with XGBoost and LightGBM, calibrated probabilities, Brier score, travel and climate variables, and a Monte Carlo simulation of the whole tournament. Plus a prediction app, used throughout the tournament, that rewards early calls.",
+      "keywords": [
+        "Machine learning",
+        "Forecasting and time series",
+        "Full-stack apps"
+      ],
+      "startDate": "2026-06",
+      "url": "https://github.com/aleex-cs/wc2026-model"
+    },
+    {
+      "name": "Personal finance, fully local",
+      "description": "Net worth and portfolio built from official bank and broker statements, with no account connections. Time- and money-weighted returns, Spanish FIFO tax lots and a local LLM that categorises spending.",
+      "keywords": [
+        "Data engineering",
+        "Full-stack apps",
+        "NLP and LLMs"
+      ],
+      "startDate": "2026-09"
+    },
+    {
+      "name": "PISA Spain: multilevel Bayesian model",
+      "description": "A three-level hierarchical model in PyMC (student, school, region) fitted to all ten PISA 2022 plausible values. 20% of the variation in maths lies between schools and regions, and social composition explains 60% of the differences between schools.",
+      "keywords": [
+        "Bayesian and multilevel models"
+      ],
+      "startDate": "2026-10",
+      "url": "https://github.com/aleex-cs/estudios-datos-publicos"
+    },
+    {
+      "name": "Minimum wage and employment",
+      "description": "A dose-response difference-in-differences on the 22% rise of 2019, across Spain's 17 regions with INE data. The event study uncovers earlier convergence that would bias the estimate; measured against that trend, no job losses are detected (wild cluster bootstrap and permutation tests).",
+      "keywords": [
+        "Causal inference and testing"
+      ],
+      "startDate": "2026-09",
+      "url": "https://github.com/aleex-cs/estudios-datos-publicos"
+    },
+    {
+      "name": "Model audit for the EU AI Act",
+      "description": "Checks fairness (disparate impact, equal opportunity), drift (PSI, Kolmogorov-Smirnov, Wasserstein, Jensen-Shannon) and synthetic-data fidelity, with an API, a demo and an explainer article.",
+      "keywords": [
+        "Machine learning",
+        "Full-stack apps"
+      ],
+      "startDate": "2026-09"
+    },
+    {
+      "name": "Stylometry of literary characters",
+      "description": "Compares characters across about 275 books: spaCy for named entities, a local LLM to profile each character, multilingual embeddings for similarity.",
+      "keywords": [
+        "NLP and LLMs"
+      ],
+      "startDate": "2026-07"
+    },
+    {
+      "name": "Portfolio optimisation",
+      "description": "Efficient frontier with robust covariance estimators in R, later an app with a backtest, VaR and CVaR.",
+      "keywords": [
+        "Optimisation"
+      ],
+      "startDate": "2025-10",
+      "url": "https://github.com/aleex-cs/financial-portfolio-optimization"
     },
     {
       "name": "DataPipe",
-      "description": "Code analysis and visualization tool that turns a zipped Python project into an interactive graph of its data flow, showing every read, transformation and processing step from source to output. Work in progress.",
-      "highlights": [],
-      "keywords": ["FastAPI", "React", "D3.js", "Static Analysis"],
-      "startDate": "",
-      "endDate": "",
-      "url": "",
-      "type": "application"
-    },
-    {
-      "name": "Literary Character Stylometry",
-      "description": "NLP/LLM pipeline that compares literary characters across books to find psychological and narrative similarities, using a local LLM for profile generation and multilingual embeddings for similarity scoring. Work in progress.",
-      "highlights": [],
-      "keywords": ["Python", "NLP", "LLM", "spaCy"],
-      "startDate": "",
-      "endDate": "",
-      "url": "",
-      "type": "application"
-    },
-    {
-      "name": "WatchList",
-      "description": "Full social web app for tracking films and shows, with authentication, episode-by-episode tracking, detailed viewing statistics, awards tracking and a bulk-import system from spreadsheets. Work in progress.",
-      "highlights": [],
-      "keywords": ["Python", "JavaScript", "Supabase", "TMDB API"],
-      "startDate": "",
-      "endDate": "",
-      "url": "",
-      "type": "application"
-    },
-    {
-      "name": "Movie Stats",
-      "description": "Three-year personal project analyzing ~900 films using a curated/scraped dataset, with interactive statistical analyses and visualizations. Work in progress.",
-      "highlights": [],
-      "keywords": ["Python", "Streamlit"],
-      "startDate": "",
-      "endDate": "",
-      "url": "",
-      "type": "application"
-    },
-    {
-      "name": "Financial Portfolio Optimization",
-      "description": "Analysis and optimization of a seven-stock portfolio (2020-2025): efficient frontier, robust covariance estimation, and comparison of minimum-variance, maximum-return, maximum-Sharpe-ratio and equal-weighted portfolios.",
-      "highlights": [],
-      "keywords": ["R", "Finance", "Markowitz Model", "Statistics"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://github.com/aleex-cs/financial-portfolio-optimization",
-      "type": "application"
-    },
-    {
-      "name": "Beetle mortality GLM",
-      "description": "Classical beetle mortality dose-response study using logit, probit and cloglog GLMs, plus a sex x dose interaction analysis with model comparison and diagnostics.",
-      "highlights": [],
-      "keywords": ["R", "GLM"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://github.com/aleex-cs/beetle-mortality-glm",
-      "type": "academic"
-    },
-    {
-      "name": "Health survey log-linear analysis",
-      "description": "Three-way contingency table analysis of the Spanish National Health Survey (ENSE 2017), studying associations between BMI, sex, age and region with Cochran-Mantel-Haenszel tests.",
-      "highlights": [],
-      "keywords": ["R", "Loglinear Models"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://github.com/aleex-cs/loglinear-analysis",
-      "type": "academic"
-    },
-    {
-      "name": "Ordinal log-linear models",
-      "description": "Log-linear modelling of ordinal contingency tables, with model selection by AIC and marginal homogeneity testing between symmetry and quasi-symmetry models.",
-      "highlights": [],
-      "keywords": ["R", "Ordinal Data"],
-      "startDate": "",
-      "endDate": "",
-      "url": "",
-      "type": "academic"
-    },
-    {
-      "name": "Cycles and connected components",
-      "description": "Program that builds graphs on a 2D grid with local and knight-move connections, detecting cycles and connected components via DFS, with matplotlib visualization.",
-      "highlights": [],
-      "keywords": ["Python", "Graph Theory"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://github.com/aleex-cs/cycles-and-connected-components-in-graphs",
-      "type": "academic"
-    },
-    {
-      "name": "2D hill-climbing optimisation",
-      "description": "Hill Climbing optimization over a 2D function surface with Monte Carlo restarts, comparing four memoization strategies against brute-force search on runtime and accuracy.",
-      "highlights": [],
-      "keywords": ["Python", "Optimization"],
-      "startDate": "",
-      "endDate": "",
-      "url": "https://github.com/aleex-cs/2d-hill-climbing-optimization",
-      "type": "academic"
+      "description": "Upload a code project and get an interactive graph of its data flow, from static analysis of the Python syntax tree, drawn with D3.",
+      "keywords": [
+        "Visualisation and 3D",
+        "Full-stack apps"
+      ],
+      "startDate": "2026-09"
     }
   ],
   "meta": {
     "canonical": "https://aleex-cs.github.io/resume.json",
-    "version": "v1.0.0",
-    "lastModified": "2026-09-10"
+    "lastModified": "2026-11-27"
   }
 }
