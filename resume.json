@@ -230,7 +230,8 @@
         "Full-stack apps",
         "Linux, Docker and ops"
       ],
-      "startDate": "2026-08"
+      "startDate": "2026-08",
+      "url": "https://aleex-cs.github.io/atalaya/"
     },
     {
       "name": "Afterglow",

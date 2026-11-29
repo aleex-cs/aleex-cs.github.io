@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalaya: probar señales de inversión sin engañarme | Alex Cugnod</title>
+<meta name="description" content="Caso de estudio de Atalaya, una plataforma de investigación cuantitativa de inversión en desarrollo: el método, las 77 pruebas pre-registradas hechas hasta ahora y lo que muestran.">
+<link rel="canonical" href="https://aleex-cs.github.io/es/atalaya/">
+<link rel="alternate" hreflang="en" href="https://aleex-cs.github.io/atalaya/"><link rel="alternate" hreflang="es" href="https://aleex-cs.github.io/es/atalaya/"><link rel="alternate" hreflang="it" href="https://aleex-cs.github.io/it/atalaya/"><link rel="alternate" hreflang="x-default" href="https://aleex-cs.github.io/atalaya/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aleex-cs.github.io/es/atalaya/">
+<meta property="og:title" content="Atalaya: probar señales de inversión sin engañarme">
+<meta property="og:description" content="Una plataforma de investigación en desarrollo: el método, las pruebas hechas hasta ahora y lo que muestran.">
+<meta property="og:image" content="https://aleex-cs.github.io/og-image.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141938">
+<link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/atalaya.css">
+<script async src="https://plausible.io/js/pa-iPAoh3LnvLt3bFqvnuwO1.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script defer src="../../assets/atalaya.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top cs-top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../" aria-label="Alex Cugnod Segovia, inicio"><img src="../../assets/favicon.svg?v=2" alt="" width="26" height="26"><span>Alex Cugnod</span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#status">Estado</a>
+      <a href="#method">Método</a>
+      <a href="#results">Resultados</a>
+      <a href="#next">Lo siguiente</a>
+    </nav>
+    <a class="btn ghost" href="../#projects">Todos los proyectos</a>
+    <div class="switch"><a href="../../atalaya/" hreflang="en" lang="en" title="English">EN</a><a href="./" hreflang="es" lang="es" aria-current="true" title="Español">ES</a><a href="../../it/atalaya/" hreflang="it" lang="it" title="Italiano">IT</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="cs-hero">
+  <div class="wrap">
+    <p class="cs-status"><i aria-hidden="true"></i>En desarrollo. Así está a 29 de noviembre de 2026</p>
+    <h1>Atalaya</h1>
+    <p class="cs-sub">Probar señales de inversión sin engañarme</p>
+    <p class="cs-lead">Una plataforma de investigación que estoy construyendo para responder a tres preguntas sobre mi propio dinero: si invertir, en qué y cuánto. Recoge datos públicos, los convierte en señales y somete cada una al mismo backtest, con reglas fijadas antes de mirar los resultados. <strong>Esta página cuenta en qué punto está hoy, no es un veredicto final.</strong> El código es privado; el método y los resultados están aquí.</p>
+
+    <figure class="tally tip-host">
+      <div class="tally-head">
+        <h2>Todas las pruebas hasta ahora</h2>
+        <div class="tally-key" aria-label="Leyenda">
+          <span><i class="k-fail"></i>No pasó</span>
+          <span><i class="k-close"></i>Se quedó cerca</span>
+          <span><i class="k-kept"></i>Funciona como seguro</span>
+          <span><i class="k-pending"></i>Registrada, sin hacer</span>
+        </div>
+      </div>
+      <div class="tally-body" id="tally-body"></div>
+      <figcaption class="tally-sum" id="tally-sum"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="cs">
+
+<section class="cs-section" id="status">
+  <div class="wrap">
+    <h2>En qué punto está</h2>
+    <p class="cs-intro">Atalaya avanza por fases, y cada una solo empieza si la anterior lo justifica. Ahora está en la fase de evaluación: decidir, con números honestos, qué señales valen algo. Todo lo que sigue irá cambiando a medida que se hagan pruebas nuevas y lleguen datos nuevos.</p>
+    <div class="phases">
+      <div class="phase done"><span class="phase-state"><i></i>Hecha</span><h4>Cimientos</h4><p>Datos que llegan cada día, un almacén point-in-time y los primeros módulos de señal.</p></div>
+      <div class="phase now"><span class="phase-state"><i></i>En curso</span><h4>Evaluación</h4><p>Un único motor de backtest, pruebas pre-registradas y un registro en vivo de cada señal. Casi todo lo de esta página sale de aquí.</p></div>
+      <div class="phase started"><span class="phase-state"><i></i>Empezada</span><h4>Más fuentes y fusión</h4><p>Ya están los datos macro, los fundamentales, los eventos de la SEC y las posiciones cortas; se han probado las primeras fusiones.</p></div>
+      <div class="phase"><span class="phase-state"><i></i>Prevista</span><h4>Cartera</h4><p>Riesgo, tamaño de las posiciones y fiscalidad, y después, entre tres y seis meses de operaciones simuladas.</p></div>
+      <div class="phase"><span class="phase-state"><i></i>Prevista</span><h4>Madurez</h4><p>Fusión con aprendizaje automático y uso real, solo si los números lo justifican.</p></div>
+    </div>
+    <p class="cs-note">Atalaya parte de dos proyectos míos anteriores, un seguimiento de las operaciones de insiders y un pipeline de NLP para los comunicados de resultados, que se convirtieron en sus dos primeros módulos. Es solo para uso personal: ofrecer sus resultados a otras personas sería asesoramiento financiero regulado.</p>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>Tres preguntas, cada una con su prueba</h2>
+    <p class="cs-intro">Cada señal se juzga por la pregunta que dice responder y contra la referencia que le corresponde.</p>
+    <div class="questions">
+      <div class="question"><h3>Qué</h3><p class="q-what">Qué acciones de EE. UU. van a batir al índice.</p><p class="q-lines">Operaciones de insiders, tono de los resultados, fundamentales, eventos de la SEC, posiciones cortas, la prima del anuncio de resultados, la estacionalidad y una fusión de todo ello.</p></div>
+      <div class="question"><h3>Cuánto</h3><p class="q-what">Qué parte de la cartera tener en bolsa.</p><p class="q-lines">Indicadores macro, y reglas de tendencia y de volatilidad sobre el S&amp;P 500.</p></div>
+      <div class="question"><h3>Dónde</h3><p class="q-what">En qué clases de activo estar.</p><p class="q-lines">Reglas de tendencia y de momentum entre diez ETF de distintas clases de activo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="method">
+  <div class="wrap">
+    <h2>Por qué casi todos los backtests mienten, y las reglas que lo evitan</h2>
+    <p class="cs-intro">Un backtest puede salir excelente por motivos que no tienen nada que ver con la señal. Cada regla cierra una de esas puertas. Se escribieron, se programaron y se probaron antes de ver ningún resultado, y cada ejecución guarda la versión con la que se hizo.</p>
+    <div class="rules">
+      <div class="rule"><h4>Nada de información del futuro</h4><p>Cada registro guarda cuándo ocurrió, cuándo se publicó y cuándo lo recibió Atalaya. Un módulo no se puede registrar si no pasa un test de fuga: el valor de una fecha no puede cambiar al añadir datos publicados después.</p></div>
+      <div class="rule"><h4>Entrada realista</h4><p>Las posiciones se abren en la primera apertura del mercado después de la publicación. Un documento presentado a las 17:00 entra en la apertura de la mañana siguiente, no al cierre de ese día.</p></div>
+      <div class="rule"><h4>Costes al comprar y al vender</h4><p>Comisión y cambio de divisa (10 pb), la mitad del diferencial según la liquidez (de 5 a 40 pb) y deslizamiento (5 pb), en la compra y en la venta. Se excluyen las acciones de menos de 2 USD o con menos de 1 M USD negociados al día.</p></div>
+      <div class="rule"><h4>Las empresas que desaparecieron</h4><p>Los precios gratuitos solo conocen a las supervivientes de hoy. Clasifiqué 10.080 empresas que dejaron de cotizar a partir de su historial en EDGAR y medí cuánto podían mover cada resultado los precios que faltan. Para las señales de insiders más fuertes, el peor caso lleva el +1,96 % al +1,58 %: el signo se mantiene.</p></div>
+      <div class="rule"><h4>Más exigencia cuantas más pruebas</h4><p>Un estadístico t de al menos 3 en vez de 2 (Harvey, Liu y Zhu, 2016), errores de Newey-West y Sharpe deflactado cuando una familia pasa de 20 pruebas. Cuentan todas las ejecuciones, también las que fallan.</p></div>
+      <div class="rule"><h4>Dos maneras de medir</h4><p>Un estudio de eventos (coeficiente de información, deciles, tasa de acierto) y una cartera simulada con costes (rentabilidad, Sharpe, caída máxima, rotación y alfa de seis factores).</p></div>
+    </div>
+
+    <div class="periods">
+      <h4>Tres periodos, y uno que sigue cerrado</h4>
+      <div class="period-bar" aria-hidden="true">
+        <div class="p-dev" style="flex: 16">Desarrollo</div>
+        <div class="p-val" style="flex: 2"><span>Val.</span></div>
+        <div class="p-hold" style="flex: 3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>Reserva</span></div>
+      </div>
+      <div class="period-scale" aria-hidden="true"><span style="left: 0; transform: none">2006</span><span style="left: 76.2%">2022</span><span style="left: 85.7%">2024</span><span style="right: 0; transform: none">hoy</span></div>
+      <div class="period-legend">
+        <p><strong>2006–2021: desarrollo</strong>Aquí se diseña y se mide cada idea.</p>
+        <p><strong>2022–2023: validación</strong>Solo para elegir entre variantes que pasaron el desarrollo. Cada consulta cuenta como una prueba.</p>
+        <p><strong>Desde 2024: reserva</strong>Bloqueada en el código. Se abre una vez por señal, con un motivo escrito, y se niega a abrirse una segunda.</p>
+      </div>
+    </div>
+
+    <h3>Un placebo que de verdad informa</h3>
+    <div class="placebo">
+      <div class="old">
+        <h4>Antes: barajar dentro de cada mes</h4>
+        <p>Daba p ≈ 0,005 para casi todas las señales, también para las que fallaban. Con miles de eventos al mes, cualquier correlación media que no sea exactamente cero lo supera. No ve el riesgo que importa: una ventaja que cambia de signo de un año a otro.</p>
+      </div>
+      <div class="new">
+        <h4>Ahora: cambiar el signo de años enteros al azar</h4>
+        <p>Se cambia a la vez el signo de todos los meses de un año. Con 16 años se recorren las 2<sup>16</sup> combinaciones, así que no necesita suponer ninguna distribución. Una señal necesita p por debajo de 0,01.</p>
+        <div class="year-flips" aria-hidden="true"><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span class="neg">−</span><span class="neg">−</span><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span class="neg">−</span><span>+</span><span>+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>El sistema</h2>
+    <p class="cs-intro">Todos los módulos de señal comparten un mismo contrato y un mismo motor de backtest, así que los resultados se pueden comparar y cualquier ejecución se puede repetir.</p>
+    <div class="system">
+<svg class="diagram" viewBox="0 0 800 470" role="img" aria-label="Atalaya"><text class="d-head" x="20" y="38">Fuentes</text><text class="d-head" x="230" y="38">Almacén</text><text class="d-head" x="410" y="38">Señales</text><text class="d-head" x="620" y="38">Decisión</text><rect class="d-pill" x="20" y="118" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="143.5" text-anchor="middle">Filings SEC</text><path class="d-link" d="M180 138 C 205 138, 205 238, 230 238"/><rect class="d-pill" x="20" y="178" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="203.5" text-anchor="middle">Precios</text><path class="d-link" d="M180 198 C 205 198, 205 238, 230 238"/><rect class="d-pill" x="20" y="238" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="263.5" text-anchor="middle">Macro</text><path class="d-link" d="M180 258 C 205 258, 205 238, 230 238"/><rect class="d-pill" x="20" y="298" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="323.5" text-anchor="middle">Posiciones cortas</text><path class="d-link" d="M180 318 C 205 318, 205 238, 230 238"/><rect class="d-store" x="230" y="96" width="140" height="284" rx="14"/><text class="d-txt strong" x="300" y="200" text-anchor="middle">Point-in-time</text><text class="d-sub" x="300" y="232" text-anchor="middle">fecha del hecho</text><text class="d-sub" x="300" y="254" text-anchor="middle">publicación</text><text class="d-sub" x="300" y="276" text-anchor="middle">ingesta</text><path class="d-link" d="M370 238 C 390 238, 390 81, 410 81"/><rect class="d-pill sig" x="410" y="62" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="86.5" text-anchor="middle">Insiders</text><path class="d-link" d="M590 81 C 605 81, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 133, 410 133"/><rect class="d-pill sig" x="410" y="114" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="138.5" text-anchor="middle">Tono de resultados</text><path class="d-link" d="M590 133 C 605 133, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 185, 410 185"/><rect class="d-pill sig" x="410" y="166" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="190.5" text-anchor="middle">Fundamentales</text><path class="d-link" d="M590 185 C 605 185, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 237, 410 237"/><rect class="d-pill sig" x="410" y="218" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="242.5" text-anchor="middle">Régimen macro</text><path class="d-link" d="M590 237 C 605 237, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 289, 410 289"/><rect class="d-pill sig" x="410" y="270" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="294.5" text-anchor="middle">Eventos SEC</text><path class="d-link" d="M590 289 C 605 289, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 341, 410 341"/><rect class="d-pill sig" x="410" y="322" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="346.5" text-anchor="middle">Informes</text><path class="d-link" d="M590 341 C 605 341, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 393, 410 393"/><rect class="d-pill sig" x="410" y="374" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="398.5" text-anchor="middle">Cortos</text><path class="d-link" d="M590 393 C 605 393, 605 140, 620 140"/><rect class="d-dec" x="620" y="110" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="146" text-anchor="middle">Fusión</text><path class="d-arrow" d="M703 172 V 206 M697 200 l6 6 6-6"/><rect class="d-dec" x="620" y="210" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="246" text-anchor="middle">Cartera y riesgo</text><path class="d-arrow" d="M703 272 V 306 M697 300 l6 6 6-6"/><rect class="d-dec" x="620" y="310" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="346" text-anchor="middle">Plan mensual</text></svg>
+    </div>
+    <div class="system-notes">
+      <div><h4>Ingesta</h4><p>Un único cliente por fuente (el de la SEC respeta su límite de peticiones para todos los módulos), una cola de trabajos en PostgreSQL en lugar de otro servicio y documentos originales idempotentes, así que volver a cargarlos nunca duplica nada.</p></div>
+      <div><h4>Señales</h4><p>Operaciones de insiders, tono de los resultados con FinBERT exportado a ONNX int8 (funciona en CPU, sin PyTorch en producción), fundamentales, macro, eventos de la SEC y posiciones cortas.</p></div>
+      <div><h4>Ejecuciones reproducibles</h4><p>Cada ejecución guarda su configuración completa, el commit y una huella del panel de precios. Repetirla da los mismos números o falla diciendo qué ha cambiado. Una consulta de decisión pasó de 49 s a 1 s.</p></div>
+    </div>
+    <div class="stack" aria-label="Tecnologías">
+      <span>Python 3.12</span><span>FastAPI</span><span>PostgreSQL 17</span><span>SQLAlchemy Core</span><span>Alembic</span><span>DuckDB</span><span>Parquet</span><span>ONNX Runtime</span><span>React</span><span>TypeScript</span><span>Docker (9 servicios)</span><span>CI contra una base de datos real</span>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="results">
+  <div class="wrap">
+    <h2>Lo que dicen las pruebas hasta ahora</h2>
+    <p class="cs-intro">Todos los resultados son del periodo de desarrollo, 2006–2021, y después de costes salvo que se diga otra cosa. Pasa el ratón o el foco por cualquier punto para ver el detalle.</p>
+
+    <h3>Qué: elegir acciones</h3>
+    <div class="result">
+      <figure class="fig tip-host">
+        <h4>¿La señal ordena las acciones?</h4>
+        <p class="fig-sub">Estadístico t del coeficiente de información, señales más fuertes</p>
+        <div class="chart-box" data-chart="ic"></div>
+        <figcaption>Tres señales superan el listón de 3. Ninguna supera además el placebo anual de 0,01.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>Hasta ahora, ninguna forma de elegir acciones de EE. UU. con datos públicos y gratuitos ha batido al índice después de costes.</strong> Las compras de insiders tienen información real, pero se concentra en los rebotes tras las crisis y se ha apagado en la última década. El tono de los resultados anticipa el hueco de apertura, así que el mercado ya lo ha descontado. El valor, la calidad y los eventos de la SEC no ordenan nada.</p>
+        <p>Lo interesante está cerca del listón. Juntar todo con pesos iguales llega a un estadístico t de 3,43, frente a 1,04 sin las piezas nuevas, con deciles que suben casi en escalera. Las posiciones cortas ordenan las acciones por sí solas y superan el placebo con holgura. Los pesos aprendidos del pasado funcionaron peor que los pesos iguales.</p>
+      </div>
+    </div>
+
+    <div class="result flip">
+      <figure class="fig tip-host">
+        <h4>Tener información no es tener ventaja</h4>
+        <p class="fig-sub">Fusión con pesos iguales, mejor decil, por ventana de 63 sesiones</p>
+        <div class="chart-box" data-chart="cost"></div>
+        <figcaption>La ventaja bruta es más o menos lo que cuesta operar con ella.</figcaption>
+      </figure>
+      <div class="prose">
+        <h4>Dónde se va el margen</h4>
+        <p>La mejor fusión elige un decil que bate al SPY en un 0,73 % por trimestre antes de costes. La comisión, el diferencial y el deslizamiento se llevan casi todo y dejan un +0,08 %, que estadísticamente es cero. A las posiciones cortas les pasa lo mismo: ordenan de verdad, pero la rotación mensual las deja en −0,56 % al mes.</p>
+        <p>Lo que falta ya no es información, es margen. El siguiente paso es operar menos, o solo con acciones baratas de operar, no buscar más señales.</p>
+      </div>
+    </div>
+
+    <details class="data">
+      <summary>Todas las líneas de selección de acciones en una tabla</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Línea</th><th>Pruebas</th><th>Resultado hasta ahora</th></tr></thead>
+        <tbody>
+          <tr><td>Compras de insiders (Form 4)</td><td class="n">13</td><td>No pasa. +1,7 % por compra a 60 sesiones, concentrado en los rebotes tras las crisis, apagado en la última década y sin repetirse en 2022–2023</td></tr>
+          <tr><td>Tono de los resultados (FinBERT)</td><td class="n">20</td><td>No pasa. El tono anticipa el hueco de apertura (IC t 2,7). Una variante de deriva dio +7 % de alfa al año (t 4,1), pero los diez deciles ganaban y no ordenaba (IC t 0,7): sesgo de supervivencia</td></tr>
+          <tr><td>Valor, calidad y rentabilidad bruta</td><td class="n">10</td><td>No pasa. La rentabilidad bruta es la única pieza estable (t 1,8)</td></tr>
+          <tr><td>Eventos de la SEC</td><td class="n">4</td><td>No pasa. Las empresas con un inversor activista rindieron igual que los controles publicados en el mismo momento</td></tr>
+          <tr><td>Estacionalidad</td><td class="n">3</td><td>No pasa. Funcionó en 2008–2015 y desapareció después; 22 rotaciones al año</td></tr>
+          <tr><td>Posiciones cortas (FINRA)</td><td class="n">2</td><td>Se queda cerca. IC t 3,31, placebo anual 0,002; −0,56 % al mes después de costes</td></tr>
+          <tr><td>Prima del anuncio de resultados</td><td class="n">1</td><td>Se queda cerca. IC t 3,26, +0,26 % neto por ventana (t 3,9), +4,3 % de alfa al año; placebo 0,018</td></tr>
+          <tr><td>Fusión de todos los módulos</td><td class="n">7</td><td>Se queda cerca. Con pesos iguales: IC t 3,43, placebo 0,012, +0,08 % neto por trimestre. Los pesos aprendidos, peor</td></tr>
+          <tr><td>Cambios de texto en los 10-K y 10-Q</td><td class="n">5</td><td>Registradas, a la espera de los datos</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <h3>Cuánto: exposición a bolsa en el S&amp;P 500</h3>
+    <div class="result">
+      <figure class="fig tip-host">
+        <h4>¿Qué reglas aguantan con datos que nunca han visto?</h4>
+        <p class="fig-sub">Ratio de Sharpe, las mismas reglas sin tocar en las dos muestras</p>
+        <div class="chart-box" data-chart="sharpe"></div>
+        <figcaption>La gestión por volatilidad parecía la mejor y acabó por debajo del mercado. La tendencia aguantó.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Tres reglas se diseñaron con 2006–2021 y después se aplicaron, sin cambiar nada, a 42 años anteriores de datos de mercado que nunca se habían usado (1964–2005).</p>
+        <p><strong>Seguir la tendencia es el único resultado que se repite en todas las muestras:</strong> más o menos el Sharpe del mercado con una fracción de su caída (−26 % en vez de −55 % en 2006–2021), a cambio de ganar menos en los años buenos. Es un seguro, no alfa.</p>
+        <p>Los indicadores macro no se pudieron juzgar por la rentabilidad: 192 meses con un horizonte de un año solo dan 16 observaciones independientes. Lo que sí predicen es la volatilidad (t 3,70), y eso apunta a su verdadero uso: decidir cuánto riesgo asumir, no cuándo comprar.</p>
+      </div>
+    </div>
+    <details class="data">
+      <summary>Las reglas de exposición en una tabla</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Regla</th><th>Rentabilidad anual 2006–21</th><th>Sharpe 2006–21</th><th>Peor caída 2006–21</th><th>Sharpe 1964–2005</th><th>Peor caída 1964–2005</th></tr></thead>
+        <tbody>
+          <tr><td>Comprar y mantener</td><td class="n">10,9 %</td><td class="n">0,58</td><td class="n">−55 %</td><td class="n">0,37</td><td class="n">−49 %</td></tr>
+          <tr><td>R1: tendencia de 200 sesiones</td><td class="n">7,1 %</td><td class="n">0,55</td><td class="n">−26 %</td><td class="n">0,50</td><td class="n">−35 %</td></tr>
+          <tr><td>R2: gestión por volatilidad</td><td class="n">9,8 %</td><td class="n">0,71</td><td class="n">−35 %</td><td class="n">0,29</td><td class="n">−34 %</td></tr>
+          <tr><td>R3: tendencia × volatilidad</td><td class="n">7,2 %</td><td class="n">0,62</td><td class="n">−21 %</td><td class="n">0,40</td><td class="n">−18 %</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <h3>Dónde: diez clases de activo</h3>
+    <div class="result flip">
+      <figure class="fig tip-host">
+        <h4>Un poco menos de rentabilidad a cambio de una caída mucho menor</h4>
+        <p class="fig-sub">Rentabilidad anual frente a peor caída, 2007–2021</p>
+        <div class="chart-box" data-chart="alloc"></div>
+        <figcaption>Las reglas de tendencia renuncian a 1 o 2 puntos al año y reducen la peor caída del −33 % a alrededor del −10 %.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Cuatro reglas deciden cada mes cuáles de los diez ETF mantener y cuáles dejar en liquidez. Ninguna llega a t ≥ 3 frente a los pesos iguales, así que ninguna es alfa. Las de tendencia ganan mucho en 2008 y ceden unos puntos en casi todos los años de subida.</p>
+        <p><strong>La media de 10 meses ya funciona en producción</strong>, presentada como seguro y no como alfa. Es la más sencilla: una regla fija, poca rotación y la menor caída.</p>
+      </div>
+    </div>
+    <details class="data">
+      <summary>Las reglas de asignación en una tabla</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Regla</th><th>Rentabilidad anual</th><th>Sharpe</th><th>Peor caída</th><th>Alfa frente a pesos iguales (t)</th></tr></thead>
+        <tbody>
+          <tr><td>Pesos iguales, rebalanceo mensual</td><td class="n">6,0 %</td><td class="n">0,53</td><td class="n">−33 %</td><td class="n">—</td></tr>
+          <tr><td>D1: tendencia de 12 meses</td><td class="n">4,4 %</td><td class="n">0,60</td><td class="n">−11 %</td><td class="n">+1,6 % (1,39)</td></tr>
+          <tr><td>D2: media de 10 meses</td><td class="n">4,8 %</td><td class="n">0,68</td><td class="n">−9 %</td><td class="n">+2,1 % (1,92)</td></tr>
+          <tr><td>D3: tendencia con pesos inversos a la volatilidad</td><td class="n">4,3 %</td><td class="n">0,74</td><td class="n">−11 %</td><td class="n">+2,2 % (2,09)</td></tr>
+          <tr><td>D4: momentum entre activos</td><td class="n">6,5 %</td><td class="n">0,47</td><td class="n">−30 %</td><td class="n">+2,3 % (0,84)</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>Lo que he aprendido hasta ahora</h2>
+    <div class="lessons">
+      <div class="lesson"><h4>Un resultado negativo también es un resultado</h4><p>Saber con números honestos que una señal no funciona vale tanto como encontrar una que sí, y sale mucho más barato que descubrirlo con dinero real.</p></div>
+      <div class="lesson"><h4>Información no es lo mismo que ventaja</h4><p>Algunas señales ordenan las acciones de verdad. Lo que ordenan es, sencillamente, menos de lo que cuesta operar con ellas.</p></div>
+      <div class="lesson"><h4>El mercado descuenta rápido lo que se publica</h4><p>El tono de los resultados mueve el precio de apertura, y las señales de alarma se descuentan el mismo día. Un modelo puede leer el texto a la perfección y no dejar nada que ganar.</p></div>
+      <div class="lesson"><h4>Las carteras esconden lo que la ordenación muestra</h4><p>Una estrategia con un +7 % de alfa al año resultó ser sesgo de supervivencia. Juzgar las señales por cómo ordenan, o frente a controles publicados en el mismo momento, lo destapó.</p></div>
+      <div class="lesson"><h4>Las anomalías se apagan cuando se publican</h4><p>La estacionalidad y las compras de insiders funcionaron en los años siguientes a sus artículos y se debilitaron después.</p></div>
+      <div class="lesson"><h4>Lo sencillo ganó a lo aprendido</h4><p>Los pesos iguales ganaron a los pesos ajustados con el pasado, y la regla de tendencia más simple es la que está en producción.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="next">
+  <div class="wrap">
+    <h2>Lo siguiente</h2>
+    <p class="cs-intro">El proyecto sigue avanzando. Estos son los frentes abiertos, y cada uno irá cambiando las cifras de arriba.</p>
+    <div class="two-col">
+      <div>
+        <h3>En marcha</h3>
+        <ul class="ticks next">
+          <li>Cinco pruebas pre-registradas sobre los cambios de texto en los informes 10-K y 10-Q, en cuanto termine la descarga.</li>
+          <li>Una versión de la fusión con menos rotación y solo con acciones líquidas, registrada como prueba nueva antes de mirarla.</li>
+          <li>Un registro en vivo de cada señal que llegue a la fase de sombra: la única muestra totalmente limpia.</li>
+          <li>Usar los datos macro para dimensionar el riesgo en lugar de para anticipar el mercado, aprovechando su relación con la volatilidad.</li>
+          <li>La fase de cartera: tamaño de las posiciones, fiscalidad y meses de operaciones simuladas antes de cualquier uso real.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Límites conocidos</h3>
+        <ul class="ticks">
+          <li>Solo datos gratuitos. Faltan los precios de las empresas que dejaron de cotizar; el efecto está medido y acotado, no eliminado.</li>
+          <li>Los históricos de fundamentales y de resultados solo cubren a las supervivientes de hoy, así que esos veredictos pecan de optimistas. Aun así, fallaron.</li>
+          <li>Dieciséis años de desarrollo son pocos para cualquier cosa que funcione a ritmo anual, sobre todo lo macro.</li>
+          <li>Ninguna señal ha abierto todavía la reserva, porque ninguna ha superado el desarrollo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <p>Actualizado el 29 de noviembre de 2026. Las cifras irán cambiando a medida que avance el proyecto.</p>
+    <p><a href="../">Alex Cugnod Segovia</a></p>
+  </div>
+</footer>
+</body>
+</html>

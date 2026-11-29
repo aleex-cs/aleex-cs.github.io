@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+from urllib.parse import urljoin
 import math
 import re
 import sys
@@ -599,6 +600,9 @@ def project_links(p: dict, lang: str) -> str:
     ui = C.UI
     out = []
     for kind, url, label in p["links"]:
+        if kind == "case":  # a page on this site, relative to each language's root
+            out.append(f'<a class="btn primary" href="{url}">{icon("doc")}{esc(tx(ui[kind], lang))}</a>')
+            continue
         out.append(f'<a class="btn" href="{url}" rel="noopener">{icon("external")}{esc(tx(ui[kind], lang))} {esc(label)}</a>')
     if p.get("private"):
         out.append(f'<span class="badge">{icon("lock")}{esc(tx(ui["private"], lang))}</span>')
@@ -873,7 +877,7 @@ def resume_json() -> dict:
             "name": tx(p["title"], lang), "description": strip_tags(tx(p["summary"], lang)),
             "highlights": [strip_tags(tx(b, lang)) for b in p["bullets"]],
             "keywords": [tx(C.TECHNIQUES[t], lang) for t in p["tags"]],
-            "startDate": p["atlas"]["start"], **({"url": p["links"][0][1]} if p["links"] else {}),
+            "startDate": p["atlas"]["start"], **({"url": urljoin(C.SITE_URL, p["links"][0][1])} if p["links"] else {}),
         })
     for p in C.MORE:
         projects.append({

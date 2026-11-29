@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalaya: testing investment signals without fooling myself | Alex Cugnod</title>
+<meta name="description" content="Case study of Atalaya, a quantitative investment research platform in progress: the method, the 77 preregistered tests run so far and what they show.">
+<link rel="canonical" href="https://aleex-cs.github.io/atalaya/">
+<link rel="alternate" hreflang="en" href="https://aleex-cs.github.io/atalaya/"><link rel="alternate" hreflang="es" href="https://aleex-cs.github.io/es/atalaya/"><link rel="alternate" hreflang="it" href="https://aleex-cs.github.io/it/atalaya/"><link rel="alternate" hreflang="x-default" href="https://aleex-cs.github.io/atalaya/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aleex-cs.github.io/atalaya/">
+<meta property="og:title" content="Atalaya: testing investment signals without fooling myself">
+<meta property="og:description" content="A research platform in progress: the method, the tests run so far and what they show.">
+<meta property="og:image" content="https://aleex-cs.github.io/og-image.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141938">
+<link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/atalaya.css">
+<script async src="https://plausible.io/js/pa-iPAoh3LnvLt3bFqvnuwO1.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<script defer src="../assets/atalaya.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top cs-top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../" aria-label="Alex Cugnod Segovia, home"><img src="../assets/favicon.svg?v=2" alt="" width="26" height="26"><span>Alex Cugnod</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#status">Status</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#next">Next</a>
+    </nav>
+    <a class="btn ghost" href="../#projects">All projects</a>
+    <div class="switch"><a href="./" hreflang="en" lang="en" aria-current="true" title="English">EN</a><a href="../es/atalaya/" hreflang="es" lang="es" title="Español">ES</a><a href="../it/atalaya/" hreflang="it" lang="it" title="Italiano">IT</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="cs-hero">
+  <div class="wrap">
+    <p class="cs-status"><i aria-hidden="true"></i>Work in progress. Snapshot of 29 November 2026</p>
+    <h1>Atalaya</h1>
+    <p class="cs-sub">Testing investment signals without fooling myself</p>
+    <p class="cs-lead">A research platform I am building to answer three questions about my own money: whether to invest, in what and how much. It collects public data, turns it into signals and puts every one through the same backtest, with rules fixed before looking. <strong>This page is where it stands today, not a final verdict.</strong> The code is private; the method and the results are here.</p>
+
+    <figure class="tally tip-host">
+      <div class="tally-head">
+        <h2>Every test so far</h2>
+        <div class="tally-key" aria-label="Key">
+          <span><i class="k-fail"></i>Did not pass</span>
+          <span><i class="k-close"></i>Came close</span>
+          <span><i class="k-kept"></i>Running as insurance</span>
+          <span><i class="k-pending"></i>Registered, not run yet</span>
+        </div>
+      </div>
+      <div class="tally-body" id="tally-body"></div>
+      <figcaption class="tally-sum" id="tally-sum"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="cs">
+
+<section class="cs-section" id="status">
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <p class="cs-intro">Atalaya is built in phases, and each one only starts if the previous one earns it. Today it is in the evaluation phase: deciding, with honest numbers, which signals are worth anything. Everything below will change as new tests run and new data arrives.</p>
+    <div class="phases">
+      <div class="phase done"><span class="phase-state"><i></i>Done</span><h4>Foundations</h4><p>Data arriving every day, a point-in-time store and the first signal modules.</p></div>
+      <div class="phase now"><span class="phase-state"><i></i>In progress</span><h4>Evaluation</h4><p>One backtest engine, preregistered tests and a live record for every signal. Most of this page comes from here.</p></div>
+      <div class="phase started"><span class="phase-state"><i></i>Started</span><h4>More sources and fusion</h4><p>Macro, fundamentals, filing events and short interest are in; the first fusions have been tested.</p></div>
+      <div class="phase"><span class="phase-state"><i></i>Planned</span><h4>Portfolio</h4><p>Risk, position sizing and taxes, then three to six months of paper trading.</p></div>
+      <div class="phase"><span class="phase-state"><i></i>Planned</span><h4>Maturity</h4><p>Machine-learning fusion and real use, only if the numbers justify it.</p></div>
+    </div>
+    <p class="cs-note">Atalaya builds on two earlier projects of mine, an insider-trading tracker and an NLP pipeline for earnings releases, which became its first two modules. It is for personal use only: offering its output to other people would be regulated financial advice.</p>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>Three questions, tested separately</h2>
+    <p class="cs-intro">Each signal is judged on the question it claims to answer, against the right benchmark.</p>
+    <div class="questions">
+      <div class="question"><h3>What</h3><p class="q-what">Which US stocks will beat the index.</p><p class="q-lines">Insider trades, earnings tone, fundamentals, filing events, short interest, the earnings-announcement premium, seasonality and a fusion of all of them.</p></div>
+      <div class="question"><h3>How much</h3><p class="q-what">How much of the portfolio to keep in equities.</p><p class="q-lines">Macro indicators, and trend and volatility rules on the S&amp;P 500.</p></div>
+      <div class="question"><h3>Where</h3><p class="q-what">Which asset classes to hold.</p><p class="q-lines">Trend and momentum rules across ten asset-class ETFs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="method">
+  <div class="wrap">
+    <h2>Why most backtests lie, and the rules that stop it</h2>
+    <p class="cs-intro">A backtest can look excellent for reasons that have nothing to do with the signal. Each rule closes one of those doors. They were written down, coded and tested before any result was seen, and every run stores the version it used.</p>
+    <div class="rules">
+      <div class="rule"><h4>No information from the future</h4><p>Every record keeps when it happened, when it was published and when Atalaya received it. A module cannot be registered unless it passes a leak test: the value for a date must not change when later data is added.</p></div>
+      <div class="rule"><h4>Realistic entry</h4><p>Positions open at the first market open after publication. A filing at 17:00 enters at the next morning's open, not at that day's close.</p></div>
+      <div class="rule"><h4>Costs on both sides</h4><p>Commission and currency exchange (10 bp), half the spread by liquidity (5 to 40 bp) and slippage (5 bp), on entry and on exit. Stocks under 2 USD or 1 M USD of daily volume are left out.</p></div>
+      <div class="rule"><h4>Companies that disappeared</h4><p>Free price data only knows today's survivors. I classified 10,080 delisted companies from their EDGAR history and measured how much the missing prices could move each result. For the strongest insider signals, the worst case moves +1.96% to +1.58%: the sign holds.</p></div>
+      <div class="rule"><h4>A higher bar the more you try</h4><p>A t-statistic of at least 3 instead of 2 (Harvey, Liu and Zhu, 2016), Newey-West errors, and a deflated Sharpe ratio once a family passes 20 tests. Every run counts, including the failures.</p></div>
+      <div class="rule"><h4>Two ways of measuring</h4><p>An event study (information coefficient, deciles, hit rate) and a simulated portfolio with costs (return, Sharpe, drawdown, turnover, six-factor alpha).</p></div>
+    </div>
+
+    <div class="periods">
+      <h4>Three periods, and one that stays locked</h4>
+      <div class="period-bar" aria-hidden="true">
+        <div class="p-dev" style="flex: 16">Development</div>
+        <div class="p-val" style="flex: 2"><span>Val.</span></div>
+        <div class="p-hold" style="flex: 3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span>Holdout</span></div>
+      </div>
+      <div class="period-scale" aria-hidden="true"><span style="left: 0; transform: none">2006</span><span style="left: 76.2%">2022</span><span style="left: 85.7%">2024</span><span style="right: 0; transform: none">today</span></div>
+      <div class="period-legend">
+        <p><strong>2006–2021: development</strong>Every idea is designed and measured here.</p>
+        <p><strong>2022–2023: validation</strong>Only to choose between variants that passed development. Each look counts as a test.</p>
+        <p><strong>2024 onwards: holdout</strong>Locked in the code. It opens once per signal, with a written reason, and refuses a second opening.</p>
+      </div>
+    </div>
+
+    <h3>A placebo that actually informs</h3>
+    <div class="placebo">
+      <div class="old">
+        <h4>Before: shuffle within each month</h4>
+        <p>It gave p ≈ 0.005 for almost every signal, including the ones that failed. With thousands of events a month, any average correlation that is not exactly zero beats it. It cannot see the risk that matters: an edge that changes sign from one year to the next.</p>
+      </div>
+      <div class="new">
+        <h4>Now: flip whole years at random</h4>
+        <p>The sign of every month in a year is flipped together. With 16 years, all 2<sup>16</sup> combinations are enumerated, so it needs no distributional assumptions. A signal needs p below 0.01.</p>
+        <div class="year-flips" aria-hidden="true"><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span class="neg">−</span><span class="neg">−</span><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span>+</span><span class="neg">−</span><span>+</span><span class="neg">−</span><span>+</span><span>+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>The system</h2>
+    <p class="cs-intro">Every signal module shares one contract and one backtest engine, so results are comparable and every run can be reproduced.</p>
+    <div class="system">
+<svg class="diagram" viewBox="0 0 800 470" role="img" aria-label="Atalaya"><text class="d-head" x="20" y="38">Sources</text><text class="d-head" x="230" y="38">Store</text><text class="d-head" x="410" y="38">Signals</text><text class="d-head" x="620" y="38">Decision</text><rect class="d-pill" x="20" y="118" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="143.5" text-anchor="middle">SEC filings</text><path class="d-link" d="M180 138 C 205 138, 205 238, 230 238"/><rect class="d-pill" x="20" y="178" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="203.5" text-anchor="middle">Prices</text><path class="d-link" d="M180 198 C 205 198, 205 238, 230 238"/><rect class="d-pill" x="20" y="238" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="263.5" text-anchor="middle">Macro</text><path class="d-link" d="M180 258 C 205 258, 205 238, 230 238"/><rect class="d-pill" x="20" y="298" width="160" height="40" rx="20"/><text class="d-txt" x="100" y="323.5" text-anchor="middle">Short interest</text><path class="d-link" d="M180 318 C 205 318, 205 238, 230 238"/><rect class="d-store" x="230" y="96" width="140" height="284" rx="14"/><text class="d-txt strong" x="300" y="200" text-anchor="middle">Point-in-time</text><text class="d-sub" x="300" y="232" text-anchor="middle">event time</text><text class="d-sub" x="300" y="254" text-anchor="middle">published</text><text class="d-sub" x="300" y="276" text-anchor="middle">ingested</text><path class="d-link" d="M370 238 C 390 238, 390 81, 410 81"/><rect class="d-pill sig" x="410" y="62" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="86.5" text-anchor="middle">Insider trades</text><path class="d-link" d="M590 81 C 605 81, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 133, 410 133"/><rect class="d-pill sig" x="410" y="114" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="138.5" text-anchor="middle">Earnings tone</text><path class="d-link" d="M590 133 C 605 133, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 185, 410 185"/><rect class="d-pill sig" x="410" y="166" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="190.5" text-anchor="middle">Fundamentals</text><path class="d-link" d="M590 185 C 605 185, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 237, 410 237"/><rect class="d-pill sig" x="410" y="218" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="242.5" text-anchor="middle">Macro regime</text><path class="d-link" d="M590 237 C 605 237, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 289, 410 289"/><rect class="d-pill sig" x="410" y="270" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="294.5" text-anchor="middle">Filing events</text><path class="d-link" d="M590 289 C 605 289, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 341, 410 341"/><rect class="d-pill sig" x="410" y="322" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="346.5" text-anchor="middle">Reports</text><path class="d-link" d="M590 341 C 605 341, 605 140, 620 140"/><path class="d-link" d="M370 238 C 390 238, 390 393, 410 393"/><rect class="d-pill sig" x="410" y="374" width="180" height="38" rx="19"/><text class="d-txt" x="500" y="398.5" text-anchor="middle">Short interest</text><path class="d-link" d="M590 393 C 605 393, 605 140, 620 140"/><rect class="d-dec" x="620" y="110" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="146" text-anchor="middle">Fusion</text><path class="d-arrow" d="M703 172 V 206 M697 200 l6 6 6-6"/><rect class="d-dec" x="620" y="210" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="246" text-anchor="middle">Portfolio and risk</text><path class="d-arrow" d="M703 272 V 306 M697 300 l6 6 6-6"/><rect class="d-dec" x="620" y="310" width="166" height="60" rx="12"/><text class="d-txt strong" x="703" y="346" text-anchor="middle">Monthly plan</text></svg>
+    </div>
+    <div class="system-notes">
+      <div><h4>Ingestion</h4><p>One shared client per source (the SEC one respects its rate limit across all modules), a job queue in PostgreSQL instead of another service, and idempotent raw documents, so re-ingesting never duplicates.</p></div>
+      <div><h4>Signals</h4><p>Insider trades, earnings tone with FinBERT exported to ONNX int8 (it runs on a CPU, with no PyTorch in production), fundamentals, macro, filing events and short interest.</p></div>
+      <div><h4>Reproducible runs</h4><p>Each run stores its full configuration, the commit and a hash of the price panel. Running it again gives the same numbers or fails saying what changed. One decision query went from 49 s to 1 s.</p></div>
+    </div>
+    <div class="stack" aria-label="Stack">
+      <span>Python 3.12</span><span>FastAPI</span><span>PostgreSQL 17</span><span>SQLAlchemy Core</span><span>Alembic</span><span>DuckDB</span><span>Parquet</span><span>ONNX Runtime</span><span>React</span><span>TypeScript</span><span>Docker (9 services)</span><span>CI against a real database</span>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="results">
+  <div class="wrap">
+    <h2>What the tests show so far</h2>
+    <p class="cs-intro">All results are on the development period, 2006–2021, after costs unless stated. Hover or focus any point for details.</p>
+
+    <h3>What: picking stocks</h3>
+    <div class="result">
+      <figure class="fig tip-host">
+        <h4>Does the signal rank stocks?</h4>
+        <p class="fig-sub">Information coefficient t-statistic, strongest signals</p>
+        <div class="chart-box" data-chart="ic"></div>
+        <figcaption>Three signals cross the bar of 3. None of them also clears the annual placebo of 0.01.</figcaption>
+      </figure>
+      <div class="prose">
+        <p><strong>No way of picking US stocks with free public data has beaten the index after costs so far.</strong> Insider purchases carry real information, but it sits in crash rebounds and has faded over the last decade. Earnings tone predicts the opening gap, so the market has already priced it in. Value, quality and filing events do not rank at all.</p>
+        <p>The interesting part is near the bar. Combining everything with equal weights reaches a t-statistic of 3.43, up from 1.04 without the newer pieces, with deciles rising almost like a staircase. Short interest ranks stocks on its own and clears the placebo comfortably. Weights learned from the past did worse than equal weights.</p>
+      </div>
+    </div>
+
+    <div class="result flip">
+      <figure class="fig tip-host">
+        <h4>Information is not the same as an edge</h4>
+        <p class="fig-sub">Equal-weight fusion, top decile, per 63-session window</p>
+        <div class="chart-box" data-chart="cost"></div>
+        <figcaption>The gross edge is roughly what it costs to trade on it.</figcaption>
+      </figure>
+      <div class="prose">
+        <h4>Where the margin goes</h4>
+        <p>The best fusion picks a top decile that beats SPY by 0.73% a quarter before costs. Commission, spread and slippage take almost all of it, leaving +0.08%, statistically zero. Short interest has the same problem: real ranking, but monthly turnover leaves it at −0.56% a month.</p>
+        <p>What is missing is no longer information but margin. The next step is to trade less, or only trade stocks that are cheap to trade, not to look for more signals.</p>
+      </div>
+    </div>
+
+    <details class="data">
+      <summary>All stock-picking lines as a table</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Line</th><th>Tests</th><th>Result so far</th></tr></thead>
+        <tbody>
+          <tr><td>Insider purchases (Form 4)</td><td class="n">13</td><td>Did not pass. +1.7% per purchase over 60 sessions, concentrated in crash rebounds, faded in the last decade and not repeated in 2022–2023</td></tr>
+          <tr><td>Earnings-release tone (FinBERT)</td><td class="n">20</td><td>Did not pass. Tone predicts the opening gap (IC t 2.7). A drift variant showed +7% a year of alpha (t 4.1), but all ten deciles gained and the ranking was flat (IC t 0.7): survivorship bias</td></tr>
+          <tr><td>Value, quality, gross profitability</td><td class="n">10</td><td>Did not pass. Gross profitability is the only stable piece (t 1.8)</td></tr>
+          <tr><td>Filing events</td><td class="n">4</td><td>Did not pass. Activist targets did as well as controls filed at the same moment</td></tr>
+          <tr><td>Seasonality</td><td class="n">3</td><td>Did not pass. Worked in 2008–2015, vanished afterwards; 22 turnovers a year</td></tr>
+          <tr><td>Short interest (FINRA)</td><td class="n">2</td><td>Came close. IC t 3.31, annual placebo 0.002; −0.56% a month after costs</td></tr>
+          <tr><td>Earnings-announcement premium</td><td class="n">1</td><td>Came close. IC t 3.26, +0.26% net per window (t 3.9), +4.3% a year of alpha; placebo 0.018</td></tr>
+          <tr><td>Fusion of all modules</td><td class="n">7</td><td>Came close. Equal weights: IC t 3.43, placebo 0.012, +0.08% net per quarter. Learned weights did worse</td></tr>
+          <tr><td>Text changes in 10-K and 10-Q</td><td class="n">5</td><td>Registered, waiting for the data</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <h3>How much: equity exposure on the S&amp;P 500</h3>
+    <div class="result">
+      <figure class="fig tip-host">
+        <h4>Which rules survive data they have never seen?</h4>
+        <p class="fig-sub">Sharpe ratio, same rules untouched in both samples</p>
+        <div class="chart-box" data-chart="sharpe"></div>
+        <figcaption>Volatility targeting looked best, then fell below the market. Trend held up.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Three rules were designed on 2006–2021 and then run, unchanged, on 42 earlier years of market data that had never been used (1964–2005).</p>
+        <p><strong>Trend-following is the one result that repeats in every sample:</strong> about the market's Sharpe ratio with a fraction of its drawdown (−26% instead of −55% in 2006–2021), paid for with lower returns in good years. It is insurance, not alpha.</p>
+        <p>Macro indicators could not be judged on returns: 192 months with a one-year horizon give only 16 independent observations. They do predict volatility (t 3.70), which points to their real use: deciding how much risk to take, not when to buy.</p>
+      </div>
+    </div>
+    <details class="data">
+      <summary>Equity-exposure rules as a table</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Rule</th><th>CAGR 2006–21</th><th>Sharpe 2006–21</th><th>Worst drawdown 2006–21</th><th>Sharpe 1964–2005</th><th>Worst drawdown 1964–2005</th></tr></thead>
+        <tbody>
+          <tr><td>Buy and hold</td><td class="n">10.9%</td><td class="n">0.58</td><td class="n">−55%</td><td class="n">0.37</td><td class="n">−49%</td></tr>
+          <tr><td>R1: 200-day trend</td><td class="n">7.1%</td><td class="n">0.55</td><td class="n">−26%</td><td class="n">0.50</td><td class="n">−35%</td></tr>
+          <tr><td>R2: volatility targeting</td><td class="n">9.8%</td><td class="n">0.71</td><td class="n">−35%</td><td class="n">0.29</td><td class="n">−34%</td></tr>
+          <tr><td>R3: trend × volatility</td><td class="n">7.2%</td><td class="n">0.62</td><td class="n">−21%</td><td class="n">0.40</td><td class="n">−18%</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <h3>Where: ten asset classes</h3>
+    <div class="result flip">
+      <figure class="fig tip-host">
+        <h4>A little less return for a much smaller fall</h4>
+        <p class="fig-sub">Annual return against worst drawdown, 2007–2021</p>
+        <div class="chart-box" data-chart="alloc"></div>
+        <figcaption>The trend rules give up 1 to 2 points a year and cut the worst fall from −33% to around −10%.</figcaption>
+      </figure>
+      <div class="prose">
+        <p>Four rules decide each month which of ten asset-class ETFs to hold and which to leave in cash. None reaches t ≥ 3 against equal weights, so none is alpha. The trend rules win big in 2008 and give up a few points in most rising years.</p>
+        <p><strong>The 10-month moving average now runs in production</strong>, published as insurance rather than alpha. It is the simplest of them: a fixed rule, low turnover and the smallest drawdown.</p>
+      </div>
+    </div>
+    <details class="data">
+      <summary>Allocation rules as a table</summary>
+      <div class="table-scroll"><table class="cs-table">
+        <thead><tr><th>Rule</th><th>CAGR</th><th>Sharpe</th><th>Worst drawdown</th><th>Alpha vs equal weight (t)</th></tr></thead>
+        <tbody>
+          <tr><td>Equal weight, monthly rebalance</td><td class="n">6.0%</td><td class="n">0.53</td><td class="n">−33%</td><td class="n">—</td></tr>
+          <tr><td>D1: 12-month trend</td><td class="n">4.4%</td><td class="n">0.60</td><td class="n">−11%</td><td class="n">+1.6% (1.39)</td></tr>
+          <tr><td>D2: 10-month moving average</td><td class="n">4.8%</td><td class="n">0.68</td><td class="n">−9%</td><td class="n">+2.1% (1.92)</td></tr>
+          <tr><td>D3: trend with inverse-volatility weights</td><td class="n">4.3%</td><td class="n">0.74</td><td class="n">−11%</td><td class="n">+2.2% (2.09)</td></tr>
+          <tr><td>D4: cross-asset momentum</td><td class="n">6.5%</td><td class="n">0.47</td><td class="n">−30%</td><td class="n">+2.3% (0.84)</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="wrap">
+    <h2>What I have learned so far</h2>
+    <div class="lessons">
+      <div class="lesson"><h4>A negative result is a result</h4><p>Knowing with honest numbers that a signal does not work is worth as much as finding one that does, and far cheaper than finding out with real money.</p></div>
+      <div class="lesson"><h4>Information is not an edge</h4><p>Some signals really rank stocks. The ranking is just smaller than the cost of trading on it.</p></div>
+      <div class="lesson"><h4>Public text is priced in fast</h4><p>Earnings tone moves the opening price, and filing alarms are priced the day they come out. A model can read the text perfectly and have nothing left to trade.</p></div>
+      <div class="lesson"><h4>Portfolios hide what rankings show</h4><p>A strategy with +7% a year of alpha turned out to be survivorship bias. Judging signals by their ranking, or against controls published at the same moment, caught it.</p></div>
+      <div class="lesson"><h4>Anomalies fade once published</h4><p>Seasonality and insider purchases both worked in the years after their papers and weakened later.</p></div>
+      <div class="lesson"><h4>Simple beat learned</h4><p>Equal weights beat weights fitted on the past, and the simplest trend rule is the one in production.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section" id="next">
+  <div class="wrap">
+    <h2>What comes next</h2>
+    <p class="cs-intro">The project keeps moving. These are the open fronts, and each will update the numbers above.</p>
+    <div class="two-col">
+      <div>
+        <h3>In the works</h3>
+        <ul class="ticks next">
+          <li>Five preregistered tests on changes in the text of 10-K and 10-Q reports, as soon as the download finishes.</li>
+          <li>A lower-turnover, liquid-only version of the fusion, registered as a new test before looking at it.</li>
+          <li>A live record for every signal that reaches shadow status: the only completely clean sample.</li>
+          <li>Using macro to size risk rather than to time the market, building on its link with volatility.</li>
+          <li>The portfolio phase: position sizing, taxes and months of paper trading before any real use.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Known limits</h3>
+        <ul class="ticks">
+          <li>Free data only. Prices of delisted companies are missing; the effect is measured and bounded, not removed.</li>
+          <li>The fundamentals and earnings histories only cover today's survivors, so those verdicts lean optimistic. They failed anyway.</li>
+          <li>Sixteen years of development data is short for anything that works on a yearly cycle, macro especially.</li>
+          <li>No signal has opened the holdout yet, because none has passed development.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <p>Last updated 29 November 2026. Figures will change as the project moves on.</p>
+    <p><a href="../">Alex Cugnod Segovia</a></p>
+  </div>
+</footer>
+</body>
+</html>
